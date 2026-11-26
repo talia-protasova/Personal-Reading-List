@@ -1,0 +1,16 @@
+html {
+  font-family: var(--font-sans);
+  line-height: var(--leading-prose);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+}
+
+body {
+  font-size: var(--text-base);
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid currentcolor;
+  outline-offset: 0.1875rem;
+}

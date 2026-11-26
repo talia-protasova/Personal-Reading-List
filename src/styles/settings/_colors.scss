@@ -1,0 +1,67 @@
+// Opaque application colors live here; themes map these primitives to semantic tokens.
+// Keep OKLCH precision at 3/4/2 decimal places for lightness/chroma/hue.
+:root {
+  // Light palette - accessible colors
+  --palette-light-muted-accessible: oklch(51.659% 0.02 67.36deg);
+  --palette-light-gold-accessible: oklch(49.963% 0.1003 81.11deg);
+
+  // Light palette - backgrounds
+  --palette-light-bg-primary: oklch(97.983% 0.0045 78.3deg);
+  --palette-light-bg-secondary: oklch(95.607% 0.0074 80.72deg);
+  --palette-light-bg-tertiary: oklch(92.914% 0.0103 81.79deg);
+  --palette-light-surface: oklch(100% 0 0deg);
+
+  // Light palette - borders
+  --palette-light-border: oklch(88.396% 0.0122 79.78deg);
+  --palette-light-border-subtle: oklch(92.005% 0.0104 81.79deg);
+
+  // Light palette - text
+  --palette-light-text-primary: oklch(26.803% 0.0142 48.17deg);
+  --palette-light-text-secondary: oklch(44.818% 0.0186 67.32deg);
+  --palette-light-text-tertiary: oklch(61.254% 0.0192 67.46deg);
+
+  // Light palette - accent
+  --palette-light-accent: oklch(56.354% 0.1143 54.79deg);
+  --palette-light-accent-hover: oklch(48.972% 0.1006 55.28deg);
+  --palette-light-accent-subtle: oklch(96.35% 0.0161 64.67deg);
+
+  // Light palette - feedback
+  // On tertiary backgrounds, success/error are below 4.5:1 for normal text.
+  --palette-light-success: oklch(53.178% 0.0963 151.19deg);
+  --palette-light-warning: oklch(65.207% 0.1322 81.57deg);
+  --palette-light-error: oklch(54.335% 0.174 29.7deg);
+
+  // Light palette - reading indicators
+  --palette-light-progress: oklch(56.354% 0.1143 54.79deg);
+  --palette-light-rating: oklch(73.724% 0.1281 79.97deg);
+
+  // Dark palette - backgrounds
+  --palette-dark-bg-primary: oklch(20.068% 0.0101 52.89deg);
+  --palette-dark-bg-secondary: oklch(23.931% 0.0108 60.93deg);
+  --palette-dark-bg-tertiary: oklch(28.139% 0.0139 67.21deg);
+  --palette-dark-surface: oklch(23.931% 0.0108 60.93deg);
+
+  // Dark palette - borders
+  --palette-dark-border: oklch(33.482% 0.0178 67.16deg);
+  --palette-dark-border-subtle: oklch(28.139% 0.0139 67.21deg);
+
+  // Dark palette - text
+  --palette-dark-text-primary: oklch(93.323% 0.0097 72.66deg);
+  --palette-dark-text-secondary: oklch(70.49% 0.0185 67.52deg);
+  --palette-dark-text-tertiary: oklch(55.468% 0.0155 60.38deg);
+
+  // Dark palette - accent
+  --palette-dark-accent: oklch(71.921% 0.1186 69.41deg);
+  --palette-dark-accent-hover: oklch(76.903% 0.1128 72.45deg);
+  --palette-dark-accent-subtle: oklch(26.314% 0.0255 61.17deg);
+
+  // Dark palette - feedback
+  // On the tertiary background, error is below 4.5:1 for normal text.
+  --palette-dark-success: oklch(68.375% 0.1265 149.64deg);
+  --palette-dark-warning: oklch(73.724% 0.1281 79.97deg);
+  --palette-dark-error: oklch(65.971% 0.1717 30.69deg);
+
+  // Dark palette - reading indicators
+  --palette-dark-progress: oklch(71.921% 0.1186 69.41deg);
+  --palette-dark-rating: oklch(79.807% 0.1339 88.78deg);
+}

@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+
+  --color-bg-primary: var(--palette-light-bg-primary);
+  --color-bg-secondary: var(--palette-light-bg-secondary);
+  --color-bg-tertiary: var(--palette-light-bg-tertiary);
+  --color-surface: var(--palette-light-surface);
+  --color-border: var(--palette-light-border);
+  --color-border-subtle: var(--palette-light-border-subtle);
+  --color-text-primary: var(--palette-light-text-primary);
+  --color-text-secondary: var(--palette-light-text-secondary);
+  --color-text-tertiary: var(--palette-light-muted-accessible);
+  --color-accent: var(--palette-light-accent-hover);
+  --color-accent-hover: var(--palette-light-accent-hover);
+  --color-accent-subtle: var(--palette-light-accent-subtle);
+  --color-success: var(--palette-light-success);
+  --color-warning: var(--palette-light-gold-accessible);
+  --color-error: var(--palette-light-error);
+  --color-progress: var(--palette-light-progress);
+  --color-rating: var(--palette-light-gold-accessible);
+  --shadow-sm: var(--elevation-light-sm);
+  --shadow-md: var(--elevation-light-md);
+  --shadow-lg: var(--elevation-light-lg);
+  --shadow-book: var(--elevation-light-book);
+}

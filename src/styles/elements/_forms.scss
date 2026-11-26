@@ -1,0 +1,8 @@
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+textarea {
+  max-inline-size: 100%;
+}

@@ -1,0 +1,8 @@
+:where(img, video, svg) {
+  max-inline-size: 100%;
+}
+
+:where(img, video) {
+  display: block;
+  block-size: auto;
+}

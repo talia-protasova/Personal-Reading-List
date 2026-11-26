@@ -1,26 +1,8 @@
-// The full token and ITCSS layers follow in the design-system checkpoint.
-html {
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
-}
-
-body {
-  margin: 0;
-}
-
-main {
-  max-inline-size: 65ch;
-  margin-inline: auto;
-  padding: 1.5rem;
-  overflow-wrap: anywhere;
-}
-
-a {
-  display: inline-block;
-  padding-block: 0.75rem;
-}
-
-:focus-visible {
-  outline: 3px solid currentcolor;
-  outline-offset: 3px;
-}
+@use 'styles/settings';
+@use 'styles/tools';
+@use 'styles/generic';
+@use 'styles/elements';
+@use 'styles/themes';
+@use 'styles/objects';
+@use 'styles/components';
+@use 'styles/utilities';

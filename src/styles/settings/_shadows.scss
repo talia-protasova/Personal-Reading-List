@@ -1,0 +1,13 @@
+:root {
+  // Light elevations
+  --elevation-light-sm: 0 1px 3px rgb(44 36 32 / 6%);
+  --elevation-light-md: 0 4px 8px -1px rgb(44 36 32 / 8%), 0 2px 4px -2px rgb(44 36 32 / 4%);
+  --elevation-light-lg: 0 12px 20px -4px rgb(44 36 32 / 12%), 0 4px 8px -4px rgb(44 36 32 / 6%);
+  --elevation-light-book: 0 2px 8px rgb(44 36 32 / 15%), 0 1px 3px rgb(44 36 32 / 10%);
+
+  // Dark elevations
+  --elevation-dark-sm: 0 1px 3px rgb(0 0 0 / 30%);
+  --elevation-dark-md: 0 4px 8px -1px rgb(0 0 0 / 40%), 0 2px 4px -2px rgb(0 0 0 / 25%);
+  --elevation-dark-lg: 0 12px 20px -4px rgb(0 0 0 / 50%), 0 4px 8px -4px rgb(0 0 0 / 30%);
+  --elevation-dark-book: 0 2px 8px rgb(0 0 0 / 40%), 0 1px 3px rgb(0 0 0 / 30%);
+}

@@ -1,0 +1,10 @@
+@use 'sass:map';
+@use '../settings/breakpoints';
+
+@function breakpoint($name) {
+  @if not map.has-key(breakpoints.$breakpoints, $name) {
+    @error "Unknown breakpoint: #{$name}";
+  }
+
+  @return map.get(breakpoints.$breakpoints, $name);
+}

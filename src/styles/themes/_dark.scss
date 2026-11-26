@@ -1,0 +1,25 @@
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg-primary: var(--palette-dark-bg-primary);
+  --color-bg-secondary: var(--palette-dark-bg-secondary);
+  --color-bg-tertiary: var(--palette-dark-bg-tertiary);
+  --color-surface: var(--palette-dark-surface);
+  --color-border: var(--palette-dark-border);
+  --color-border-subtle: var(--palette-dark-border-subtle);
+  --color-text-primary: var(--palette-dark-text-primary);
+  --color-text-secondary: var(--palette-dark-text-secondary);
+  --color-text-tertiary: var(--palette-dark-text-secondary);
+  --color-accent: var(--palette-dark-accent);
+  --color-accent-hover: var(--palette-dark-accent-hover);
+  --color-accent-subtle: var(--palette-dark-accent-subtle);
+  --color-success: var(--palette-dark-success);
+  --color-warning: var(--palette-dark-warning);
+  --color-error: var(--palette-dark-error);
+  --color-progress: var(--palette-dark-progress);
+  --color-rating: var(--palette-dark-rating);
+  --shadow-sm: var(--elevation-dark-sm);
+  --shadow-md: var(--elevation-dark-md);
+  --shadow-lg: var(--elevation-dark-lg);
+  --shadow-book: var(--elevation-dark-book);
+}
