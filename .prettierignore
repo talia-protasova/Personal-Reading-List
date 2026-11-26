@@ -1,0 +1,14 @@
+# Format only application-owned files.
+/*
+!/src/
+!/public/
+!/docs/
+!/angular.json
+!/package.json
+!/tsconfig*.json
+!/eslint.config.mjs
+!/.stylelintrc.json
+!/.prettierrc
+!/pnpm-workspace.yaml
+/src/assets/
+/pnpm-lock.yaml
