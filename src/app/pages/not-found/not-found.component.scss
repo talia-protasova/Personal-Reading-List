@@ -1,0 +1,20 @@
+.not-found {
+  align-items: start;
+  gap: var(--space-6);
+  padding-block: var(--space-20);
+}
+
+.not-found__number {
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  color: var(--color-accent);
+}
+
+.not-found h1 {
+  font-size: var(--text-3xl);
+}
+
+.not-found > p {
+  max-inline-size: 46ch;
+  color: var(--color-text-secondary);
+}

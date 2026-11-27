@@ -2,13 +2,9 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: '',
-    loadComponent: () =>
-      import('./pages/landing/landing.component').then((m) => m.LandingComponent),
-    title: 'Bookshelf — Your reading life',
-  },
-  {
     path: 'guest',
+    loadComponent: () =>
+      import('./layouts/app-layout/app-layout.component').then((m) => m.AppLayoutComponent),
     children: [
       {
         path: '',
@@ -21,9 +17,25 @@ export const routes: Routes = [
     ],
   },
   {
-    path: '**',
+    path: '',
     loadComponent: () =>
-      import('./pages/not-found/not-found.component').then((m) => m.NotFoundComponent),
-    title: 'Page not found — Bookshelf',
+      import('./layouts/public-layout/public-layout.component').then(
+        (m) => m.PublicLayoutComponent,
+      ),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('./pages/landing/landing.component').then((m) => m.LandingComponent),
+        title: 'Bookshelf — Your reading life',
+      },
+      {
+        path: '**',
+        loadComponent: () =>
+          import('./pages/not-found/not-found.component').then((m) => m.NotFoundComponent),
+        title: 'Page not found — Bookshelf',
+      },
+    ],
   },
 ];

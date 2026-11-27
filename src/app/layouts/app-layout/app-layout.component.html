@@ -1,0 +1,59 @@
+<div class="app-layout">
+  <a class="skip-link" appSkipLink href="#main-content">Skip to library</a>
+  <header class="app-layout__header">
+    <app-logo class="app-layout__brand" />
+    <span class="app-layout__context"
+      >Your reading space <span class="app-layout__guest">Guest preview</span></span
+    >
+    <app-theme-switcher />
+    <button
+      #menuButton
+      class="button button--secondary icon-button app-layout__menu"
+      type="button"
+      aria-controls="app-navigation"
+      [attr.aria-expanded]="navigationOpen()"
+      [attr.aria-label]="navigationOpen() ? 'Close navigation' : 'Open navigation'"
+      (click)="toggleNavigation()"
+    >
+      @if (navigationOpen()) {
+        <svg lucideX aria-hidden="true"></svg>
+      } @else {
+        <svg lucideMenu aria-hidden="true"></svg>
+      }
+    </button>
+  </header>
+  <aside
+    id="app-navigation"
+    class="app-layout__sidebar"
+    [class.app-layout__sidebar--open]="navigationOpen()"
+  >
+    <nav aria-label="Library navigation">
+      <ul class="app-layout__links">
+        @for (item of navigation; track item.path) {
+          <li>
+            <a
+              class="app-layout__link"
+              [routerLink]="item.path"
+              routerLinkActive="app-layout__link--active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              ariaCurrentWhenActive="page"
+              (click)="closeNavigation()"
+            >
+              <svg lucideLibraryBig aria-hidden="true"></svg>{{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <div class="app-layout__note o-stack">
+      <p>A glimpse of your future shelves.</p>
+      <p>Reading, notes and personal collections are on their way.</p>
+    </div>
+    <a class="app-layout__home" routerLink="/"
+      ><svg lucideArrowLeft aria-hidden="true"></svg>Back to Bookshelf</a
+    >
+  </aside>
+  <main #mainContent id="main-content" class="app-layout__main" tabindex="-1" appRouteFocus>
+    <router-outlet />
+  </main>
+</div>

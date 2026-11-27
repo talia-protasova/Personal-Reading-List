@@ -1,8 +1,122 @@
-<main>
-  <h1>Bookshelf</h1>
-  <p>
-    The application foundation is ready. The landing page and design system are coming in the next
-    development checkpoint.
-  </p>
-  <a routerLink="/guest">Try as Guest</a>
-</main>
+<section class="hero o-container" aria-labelledby="hero-heading">
+  <div class="hero__copy o-stack">
+    <p class="hero__introduction">For the books that stay with you.</p>
+    <h1 id="hero-heading" class="hero__heading">
+      Your reading life,<br /><em>beautifully organized.</em>
+    </h1>
+    <p class="hero__description">
+      The ones you’ve read. The one you can’t put down. The next on your list. A personal space to
+      keep them all together.
+    </p>
+    <div class="hero__actions">
+      <a class="button button--primary" routerLink="/guest"
+        >Try as Guest <svg lucideArrowUpRight aria-hidden="true"></svg
+      ></a>
+      <a
+        class="button button--secondary"
+        href="#account-availability"
+        aria-describedby="signup-note"
+        >Sign Up</a
+      >
+    </div>
+    <p id="signup-note" class="hero__availability">
+      Explore the preview without an account. Account creation is coming later.
+    </p>
+  </div>
+  <figure class="hero__books">
+    <div class="hero__collection">
+      @for (book of heroBooks; track book.title) {
+        <app-book-cover
+          class="hero__cover"
+          [title]="book.title"
+          [author]="book.author"
+          [coverUrl]="book.coverUrl"
+          loading="eager"
+        />
+      }
+    </div>
+    <figcaption class="hero__caption">Different worlds. A shelf of your own.</figcaption>
+  </figure>
+</section>
+
+<section id="features" class="shelves o-container" aria-labelledby="shelves-heading">
+  <div class="shelves__introduction o-stack">
+    <p class="section-number" aria-hidden="true">01 / A place for every book</p>
+    <h2 id="shelves-heading">Keep a little<br />of every world.</h2>
+    <p>
+      Build a collection that feels like you. A shelf for what’s next, what you’re reading, and the
+      books you’ll always come back to.
+    </p>
+    <a class="shelves__link" routerLink="/guest"
+      >Take a look inside <svg lucideArrowUpRight aria-hidden="true"></svg
+    ></a>
+    <p class="example-label">A selection from the read-only preview</p>
+  </div>
+  <ul class="shelves__books">
+    @for (book of showcaseBooks; track book.title) {
+      <li class="shelves__book o-stack">
+        <app-book-cover [title]="book.title" [author]="book.author" [coverUrl]="book.coverUrl" />
+        <div class="shelves__metadata">
+          <h3>{{ book.title }}</h3>
+          <p>{{ book.author }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="reading" aria-labelledby="reading-heading">
+  <div class="reading__layout o-container">
+    <div class="reading__copy o-stack">
+      <p class="section-number" aria-hidden="true">02 / One chapter at a time</p>
+      <h2 id="reading-heading">At your own pace.</h2>
+      <p>
+        A few pages on the train. A whole Sunday afternoon. Keep your place, and see how the little
+        moments add up.
+      </p>
+      <div class="reading__progress o-stack">
+        <p class="example-label">Example reading progress · Tracking comes later</p>
+        <app-progress label="Project Hail Mary" [value]="248" [max]="496" />
+      </div>
+    </div>
+    <div class="reading__notes o-stack">
+      <p class="section-number" aria-hidden="true">03 / Beyond the last page</p>
+      <h2>Remember what<br />moved you.</h2>
+      <p>
+        The line you underlined. The ending you’re still thinking about. A place for ratings, notes
+        and your own reflections, right beside the book.
+      </p>
+      <p class="reading__aside">Notes and ratings are part of the reading experience to come.</p>
+    </div>
+  </div>
+</section>
+
+<section class="insights o-container" aria-labelledby="insights-heading">
+  <div class="o-stack">
+    <p class="section-number" aria-hidden="true">04 / A year in stories</p>
+    <h2 id="insights-heading">Look back on<br />where you’ve been.</h2>
+    <p>The stories, subjects and unexpected discoveries that make a reading year your own.</p>
+  </div>
+  <div class="insights__preview o-stack">
+    <p class="example-label">Illustrative goal · Reading insights are coming later</p>
+    <p class="insights__number">12 <span>of 24 books</span></p>
+    <app-progress label="Example annual reading goal" [value]="12" [max]="24" />
+    <p class="insights__caption">
+      A simple way to see your year taking shape. These are example values, not your reading data.
+    </p>
+  </div>
+</section>
+
+<section class="closing o-container" aria-labelledby="closing-heading">
+  <h2 id="closing-heading">Make a little more<br /><em>room for reading.</em></h2>
+  <a class="button button--primary" routerLink="/guest"
+    >Find your next shelf <svg lucideArrowUpRight aria-hidden="true"></svg
+  ></a>
+  <div id="account-availability" class="closing__accounts o-stack" tabindex="-1">
+    <h3>Sign Up — coming later</h3>
+    <p>
+      Account creation isn’t available yet. You can explore six books in the guest preview now;
+      saving your own library will follow in a later phase.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+@if (imageUrl(); as url) {
+  <img
+    class="book-cover__image"
+    [src]="url"
+    [alt]="'Cover of ' + title() + ' by ' + author()"
+    width="240"
+    height="360"
+    [attr.loading]="loading()"
+    (error)="imageFailed()"
+  />
+} @else {
+  <div class="book-cover__fallback">
+    <span class="book-cover__rule" aria-hidden="true"></span>
+    <span class="book-cover__title">{{ title() }}</span>
+    <span class="book-cover__author">{{ author() }}</span>
+    <span class="book-cover__rule" aria-hidden="true"></span>
+  </div>
+}

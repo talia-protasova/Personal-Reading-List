@@ -1,0 +1,19 @@
+<a class="skip-link" appSkipLink href="#main-content">Skip to main content</a>
+<header class="public-layout__header o-container">
+  <app-logo />
+  <nav class="public-layout__navigation" aria-label="Main navigation">
+    <a class="public-layout__features" routerLink="/" fragment="features">The reading life</a>
+    <a class="public-layout__entry" routerLink="/guest">Try as Guest</a>
+  </nav>
+  <app-theme-switcher />
+</header>
+<main id="main-content" class="public-layout__main" tabindex="-1" appRouteFocus>
+  <router-outlet />
+</main>
+<footer class="public-layout__footer o-container">
+  <p>Bookshelf. A little space for your reading life.</p>
+  <nav class="public-layout__footer-links" aria-label="Footer navigation">
+    <a routerLink="/guest">Explore as a guest</a>
+    <a routerLink="/" fragment="account-availability">About accounts</a>
+  </nav>
+</footer>

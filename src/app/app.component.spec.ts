@@ -1,3 +1,7 @@
+// Preload lazy UI dependencies before timing route interactions.
+import './layouts/app-layout/app-layout.component';
+import './layouts/public-layout/public-layout.component';
+import './pages/landing/landing.component';
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -11,8 +15,12 @@ describe('Bookshelf routing', () => {
 
   it('opens the landing page and provides a direct guest entry', async () => {
     const harness = await RouterTestingHarness.create('/');
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Bookshelf');
-    expect(harness.routeNativeElement?.querySelector('a')?.getAttribute('href')).toBe('/guest');
+    expect(harness.routeNativeElement?.querySelector('main h1')?.textContent?.trim()).toBe(
+      'Your reading life,beautifully organized.',
+    );
+    expect(harness.routeNativeElement?.querySelector('main a')?.getAttribute('href')).toBe(
+      '/guest',
+    );
     expect(TestBed.inject(Title).getTitle()).toBe('Bookshelf — Your reading life');
   });
 
@@ -26,7 +34,7 @@ describe('Bookshelf routing', () => {
   it('offers a way home from unknown URLs', async () => {
     const harness = await RouterTestingHarness.create('/missing-page');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Page not found');
-    expect(harness.routeNativeElement?.querySelector('a')?.getAttribute('href')).toBe('/');
+    expect(harness.routeNativeElement?.querySelector('main a')?.getAttribute('href')).toBe('/');
     expect(TestBed.inject(Title).getTitle()).toBe('Page not found — Bookshelf');
   });
 

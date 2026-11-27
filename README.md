@@ -4,6 +4,8 @@ A personal reading tracker for discovering books, organising a personal library,
 
 **Project status:** In development
 
+Implemented so far: the Angular and SCSS foundation, local variable fonts, persistent system/light/dark theme selection, an editorial landing page, and responsive public and application layouts. The guest route provides a read-only preview of six sample books, including missing-cover handling. Account creation and library operations are not available yet.
+
 ## About the project
 
 Bookshelf is a full-stack web application for readers who want to keep their books, reading lists, notes, and reading history in one place.

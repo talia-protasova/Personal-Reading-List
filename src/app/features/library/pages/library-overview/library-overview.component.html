@@ -1,8 +1,35 @@
-<main>
-  <h1>Guest library</h1>
-  <p>
-    This is the initial guest route. The application shell and read-only sample selection are
-    planned for the next checkpoint; the complete guest library follows in a later phase.
-  </p>
-  <a routerLink="/">Back to Bookshelf</a>
-</main>
+<div class="library o-stack">
+  <header class="library__heading o-stack">
+    <h1>Guest library</h1>
+    <p>Six books. A few different worlds. A first look at your reading space.</p>
+  </header>
+  <div class="library__notice o-stack">
+    <h2>A preview, with room to grow.</h2>
+    <p>
+      This collection is read-only. Shelves and the complete guest library arrive in the next
+      checkpoint. Adding books, reading updates, notes and saving your library aren’t available yet.
+    </p>
+  </div>
+  <section class="library__selection o-stack" aria-labelledby="selection-heading">
+    <div class="library__section-heading">
+      <h2 id="selection-heading">On the shelf</h2>
+      <span>6 sample books</span>
+    </div>
+    <ul class="library__books">
+      @for (book of books; track book.title; let first = $first) {
+        <li class="library__book o-stack">
+          <app-book-cover
+            [title]="book.title"
+            [author]="book.author"
+            [coverUrl]="book.coverUrl"
+            [loading]="first ? 'eager' : 'lazy'"
+          />
+          <div class="library__metadata o-stack">
+            <h3>{{ book.title }}</h3>
+            <p>{{ book.author }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+</div>

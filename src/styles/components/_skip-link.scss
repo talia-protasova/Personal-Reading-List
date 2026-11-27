@@ -1,0 +1,19 @@
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-4);
+  z-index: var(--z-index-modal);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+
+.skip-link:focus {
+  color: var(--color-on-accent);
+  transform: translateY(0);
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--color-text-primary);
+}

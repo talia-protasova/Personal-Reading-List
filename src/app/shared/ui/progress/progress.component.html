@@ -1,0 +1,6 @@
+<div class="progress__description" aria-hidden="true">
+  <span>{{ label() }}</span><span>{{ current() }} / {{ maximum() }} · {{ percentage() }}%</span>
+</div>
+<progress class="progress__bar" [value]="current()" [max]="maximum()" [attr.aria-label]="label()">
+  {{ percentage() }}%
+</progress>

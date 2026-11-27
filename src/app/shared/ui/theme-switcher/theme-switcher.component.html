@@ -1,0 +1,13 @@
+<label class="theme-switcher">
+  <span class="theme-switcher__label">Theme</span>
+  <select
+    #preference
+    class="theme-switcher__select"
+    [value]="theme.preference()"
+    (change)="changePreference(preference.value)"
+  >
+    <option value="system">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</label>
