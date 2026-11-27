@@ -1,0 +1,17 @@
+@use 'styles/tools' as tools;
+
+.library-feedback__notice {
+  padding: var(--space-4);
+  border-inline-start: 0.1875rem solid var(--color-accent);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.library-feedback__status {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.library-feedback__status:not(:empty) {
+  padding-block: var(--space-4);
+}

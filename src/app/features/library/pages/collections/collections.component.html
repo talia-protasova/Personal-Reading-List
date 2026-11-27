@@ -1,0 +1,100 @@
+<div class="collections">
+  <header class="collections__heading">
+    <h1 #heading tabindex="-1">Your collections</h1>
+    <p>
+      Keep books together in your own way. A book can belong to several collections, alongside its
+      reading status.
+    </p>
+  </header>
+  <form class="collections__form" (submit)="submit($event)">
+    <h2>{{ editingId() ? 'Rename collection' : 'Create collection' }}</h2>
+    <label class="field"
+      >Collection name<input
+        #nameInput
+        class="field__control"
+        type="text"
+        [value]="name()"
+        (input)="name.set(nameInput.value)"
+        [attr.aria-invalid]="error() ? 'true' : null"
+        aria-describedby="collection-name-help collection-name-error"
+    /></label>
+    <p id="collection-name-help">
+      Up to {{ limit }} characters. Choose a unique name different from the default shelves.
+    </p>
+    <p id="collection-name-error" class="collections__error" role="alert">{{ error() }}</p>
+    <div class="collections__actions">
+      <button class="button button--primary" type="submit">
+        {{ editingId() ? 'Save name' : 'Create collection' }}
+      </button>
+      @if (editingId()) {
+        <button class="button button--secondary" type="button" (click)="cancelEdit()">
+          Cancel rename
+        </button>
+      }
+    </div>
+  </form>
+  <ul class="collections__list" role="list">
+    @for (
+      collection of library.collections();
+      track collection.id;
+      let first = $first;
+      let last = $last
+    ) {
+      <li class="collections__item">
+        <div>
+          <h2>
+            <a [routerLink]="paths.collection(collection.id)">{{ collection.name }}</a>
+          </h2>
+          <p>{{ collection.entryIds.length }} books</p>
+        </div>
+        <div class="collections__actions">
+          <button
+            type="button"
+            class="button button--secondary"
+            [attr.aria-label]="'Rename ' + collection.name"
+            (click)="edit(collection.id, collection.name)"
+          >
+            Rename
+          </button>
+          <button
+            type="button"
+            class="button button--secondary"
+            [disabled]="first"
+            [attr.aria-label]="'Move ' + collection.name + ' up'"
+            (click)="library.reorderCollection(collection.id, -1)"
+          >
+            Move up
+          </button>
+          <button
+            type="button"
+            class="button button--secondary"
+            [disabled]="last"
+            [attr.aria-label]="'Move ' + collection.name + ' down'"
+            (click)="library.reorderCollection(collection.id, 1)"
+          >
+            Move down
+          </button>
+          <button
+            type="button"
+            class="button button--ghost"
+            #deleteButton
+            [attr.aria-label]="'Delete ' + collection.name"
+            (click)="deletingId.set(collection.id); confirmation.open(deleteButton)"
+          >
+            Delete
+          </button>
+        </div>
+      </li>
+    } @empty {
+      <li>No collections yet. Create one above, then add books from their detail pages.</li>
+    }
+  </ul>
+  <a [routerLink]="paths.overview">Back to your library</a>
+  <app-confirmation
+    #confirmation
+    heading="Delete collection?"
+    description="The collection will be deleted. Its books remain in your library and keep their reading status."
+    confirmLabel="Delete collection"
+    (confirmed)="remove()"
+  />
+</div>

@@ -11,6 +11,7 @@ import { ThemeService } from '../../core/theme/theme.service';
 describe('Application layout integration', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    window.sessionStorage.clear();
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });
 
@@ -92,13 +93,16 @@ describe('Application layout integration', () => {
     );
   });
 
-  it('renders six real preview books including the missing cover and long title', async () => {
+  it('renders the guest overview from all 45 books, retaining real metadata and missing-cover handling', async () => {
     const harness = await RouterTestingHarness.create('/guest');
-    const main = harness.routeNativeElement!.querySelector('main')!;
-    expect(main.querySelectorAll('app-book-cover')).toHaveLength(6);
-    expect(main.textContent).toContain('The Immortal Life of Henrietta Lacks');
-    expect(main.querySelector('app-book-cover .book-cover__title')?.textContent).toBe('Piranesi');
-    expect(main.textContent).toContain('read-only');
-    expect(main.querySelector('input')).toBeNull();
+    await harness.fixture.whenStable();
+    const root = harness.routeNativeElement!;
+    expect(root.textContent).toContain('45 books');
+    expect(root.textContent).toContain('demonstration data');
+    expect(root.querySelector('input[type="search"]')).not.toBeNull();
+    await harness.navigateByUrl('/guest/books/entry-13');
+    expect(root.textContent).toContain('The Immortal Life of Henrietta Lacks');
+    await harness.navigateByUrl('/guest/books/entry-27');
+    expect(root.querySelector('app-book-cover .book-cover__title')?.textContent).toBe('Piranesi');
   });
 });

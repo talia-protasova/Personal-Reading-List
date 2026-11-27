@@ -10,6 +10,7 @@ import { routes } from './app.routes';
 
 describe('Bookshelf routing', () => {
   beforeEach(() => {
+    window.sessionStorage.clear();
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });
 
@@ -27,7 +28,7 @@ describe('Bookshelf routing', () => {
   it('opens the guest route without authentication and identifies its limitations', async () => {
     const harness = await RouterTestingHarness.create('/guest');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Guest library');
-    expect(harness.routeNativeElement?.textContent).toContain('next checkpoint');
+    expect(harness.routeNativeElement?.textContent).toContain('demonstration data');
     expect(TestBed.inject(Title).getTitle()).toBe('Guest library — Bookshelf');
   });
 

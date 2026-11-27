@@ -4,7 +4,31 @@ A personal reading tracker for discovering books, organising a personal library,
 
 **Project status:** In development
 
-Implemented so far: the Angular and SCSS foundation, local variable fonts, persistent system/light/dark theme selection, an editorial landing page, and responsive public and application layouts. The guest route provides a read-only preview of six sample books, including missing-cover handling. Account creation and library operations are not available yet.
+Implemented so far: the Angular and SCSS foundation, local variable fonts, persistent system/light/dark theme selection, an editorial landing page, and responsive public and application layouts. The guest library includes all 45 sample books, reading-status shelves, custom collections, book details, local search, sorting and filtering. Guests can change reading statuses, organise collection memberships and remove books. Changes are restored on refresh within the browser tab’s session. Account creation and external book search are not available yet.
+
+## Guest library
+
+Open `/guest` to explore the demonstration library without an account. The overview prioritises current reads and shows short shelf and collection previews; each shelf has its own URL and complete book grid. Book details include the available metadata, seeded ratings, notes and reading information.
+
+Each book has one reading status and can belong to several custom collections. The rationale for this model is recorded under Product & Architecture Decisions below.
+
+The seed preserves the provided historical dates, ratings and notes. Progress for the four currently reading books is explicitly identified demonstration data. Progress, ratings and notes cannot be edited yet. Completion dates and existing reading information are preserved when statuses change; a first completion records today’s calendar date. A complete rereading history is deferred.
+
+Guest data uses versioned `sessionStorage`, not account persistence or cross-device storage. Malformed sessions recover to the sample library with an explanation. When storage is blocked or full, operations remain available in memory with a warning that changes may be lost on refresh.
+
+Local search matches titles, authors and notes. Genre, author and rating filters combine with AND logic. Sorting supports title, author, date added, date finished and rating in either direction; missing values stay last. Collection names are limited to 60 characters and must be unique, ignoring case and repeated whitespace.
+
+## Running locally
+
+Use Node 22.22.3 (`nvm use`) and the pinned pnpm 10.34.9.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm start
+pnpm check
+```
+
+No backend credentials are needed for the guest library. Deployment requires an SPA fallback to `index.html` for direct shelf, collection and book URLs. The canonical sample JSON is bundled by Angular; the CSV is used only to generate the reading seed, not fetched at runtime.
 
 ## About the project
 
@@ -65,6 +89,27 @@ The planned technology stack for the project:
 | Package manager | pnpm |
 | Version control | Git, GitHub |
 | Deployment | Netlify, Supabase |
+
+## Product & Architecture Decisions
+
+### Separating reading status from custom collections
+
+The original challenge specification requires each book to belong to exactly one shelf. I decided to separate reading status from custom collections because they serve different purposes.
+
+A reading status represents where a book is in the reader’s journey: Want to Read, Currently Reading or Read. These states are mutually exclusive. Custom collections let readers organise books according to their interests, preferences or personal context. A book can be finished, marked as a favorite and included in a thematic collection at the same time. Treating these as one concept would force readers to choose between preserving their reading status and organising their books, or create duplicate entries to represent both.
+
+The provided Goodreads sample data reflects this distinction. Ten records, including The Great Gatsby and Dune, have `read` in `Exclusive Shelf` and `favorites` in `Bookshelves`. These assignments describe different aspects of the same book.
+
+The resulting model allows each library entry to have:
+
+- Exactly one reading status.
+- Zero or more custom collection memberships.
+
+Changing a book’s reading status does not affect its collection memberships. Removing it from a collection does not change its status or remove it from the library. Deleting a collection leaves its books intact; removing a library entry clears its membership references. Persistence validates these relationships rather than storing separate copies of a book in each collection.
+
+This introduces a slightly more complex data model, additional membership controls and reference-integrity checks. It provides greater flexibility, avoids duplicating library entries and keeps reading progress independent of how readers organise their collections. Future reading statistics must use reading information rather than collection membership, so adding a finished book to Favorites cannot count it as another completed book. Collection counts may overlap and cannot be added together to calculate the library total.
+
+It is a deliberate departure from the original specification, intended to better support real reading and library management workflows.
 
 ## Technology decisions
 

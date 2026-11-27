@@ -1,0 +1,21 @@
+@use 'styles/tools' as tools;
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  align-items: start;
+  gap: var(--space-10) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-grid__item {
+  min-inline-size: 0;
+}
+
+@include tools.from(md) {
+  .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  }
+}

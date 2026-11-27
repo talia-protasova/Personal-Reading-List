@@ -1,35 +1,92 @@
-<div class="library o-stack">
-  <header class="library__heading o-stack">
-    <h1>Guest library</h1>
-    <p>Six books. A few different worlds. A first look at your reading space.</p>
-  </header>
-  <div class="library__notice o-stack">
-    <h2>A preview, with room to grow.</h2>
-    <p>
-      This collection is read-only. Shelves and the complete guest library arrive in the next
-      checkpoint. Adding books, reading updates, notes and saving your library aren’t available yet.
-    </p>
-  </div>
-  <section class="library__selection o-stack" aria-labelledby="selection-heading">
-    <div class="library__section-heading">
-      <h2 id="selection-heading">On the shelf</h2>
-      <span>6 sample books</span>
-    </div>
-    <ul class="library__books">
-      @for (book of books; track book.title; let first = $first) {
-        <li class="library__book o-stack">
-          <app-book-cover
-            [title]="book.title"
-            [author]="book.author"
-            [coverUrl]="book.coverUrl"
-            [loading]="first ? 'eager' : 'lazy'"
-          />
-          <div class="library__metadata o-stack">
-            <h3>{{ book.title }}</h3>
-            <p>{{ book.author }}</p>
-          </div>
-        </li>
+<div class="library">
+  <header class="library__heading">
+    <h1>{{ heading() }}</h1>
+    @if (!missing()) {
+      <p>{{ source().length }} books · Your guest reading space</p>
+      @if (overview()) {
+        <p class="library__context">
+          A library to explore and make your own for this session. Reading progress is demonstration
+          data; ratings, notes and dates come from the supplied reading history.
+        </p>
       }
-    </ul>
-  </section>
+      @if (collection()) {
+        <a [routerLink]="paths.collections">Rename, reorder or delete collections</a>
+      }
+    }
+  </header>
+  @if (missing()) {
+    <p>This shelf or collection does not exist. It may have been removed.</p>
+    <a [routerLink]="paths.overview">Back to your library</a>
+  } @else if (!source().length) {
+    <section class="library__empty">
+      <h2>
+        {{
+          overview()
+            ? 'Your library is empty'
+            : collection()
+              ? 'This collection is waiting for its first book'
+              : 'No books on this shelf yet'
+        }}
+      </h2>
+      <p>
+        {{
+          overview()
+            ? 'All books have been removed from this guest session. Adding external books arrives in a later phase.'
+            : collection()
+              ? 'Open a book from your library and choose this collection to add it here.'
+              : 'Change a book’s reading status from its detail page to bring it here.'
+        }}
+      </p>
+      @if (!overview()) {
+        <a [routerLink]="paths.overview">Browse your library</a>
+      }
+    </section>
+  } @else {
+    <app-library-toolbar
+      [filters]="filters()"
+      [genres]="library.genres()"
+      [authors]="library.authors()"
+      [ratings]="library.ratings()"
+      [sort]="sort()"
+      [direction]="direction()"
+      (filtersChange)="filters.set($event)"
+      (sortChange)="sort.set($event)"
+      (directionChange)="direction.set($event)"
+      (resetRequested)="reset()"
+    />
+    @if (filtered() || !overview()) {
+      <p role="status">
+        {{ results().length }} {{ results().length === 1 ? 'book' : 'books'
+        }}{{ filtered() ? ' match your search and filters' : ' on this shelf' }}
+      </p>
+      @if (results().length) {
+        <app-book-grid [items]="results()" [headingLevel]="2" />
+      } @else {
+        <section class="library__empty">
+          <h2>No matching books</h2>
+          <p>Try a different title, author, note or combination of filters.</p>
+          <button type="button" class="button button--secondary" (click)="reset()">
+            Clear search and filters
+          </button>
+        </section>
+      }
+    } @else {
+      @for (preview of previews(); track preview.id) {
+        <section class="library__section" [attr.aria-label]="preview.name">
+          <div class="library__section-heading">
+            <h2>{{ preview.name }}</h2>
+            <a [routerLink]="preview.path"
+              >View all {{ preview.items.length
+              }}<span class="u-visually-hidden"> {{ preview.name }} books</span></a
+            >
+          </div>
+          @if (preview.items.length) {
+            <app-book-grid [items]="preview.visibleItems" />
+          } @else {
+            <p>No books here yet. Open a book to change its status or collection membership.</p>
+          }
+        </section>
+      }
+    }
+  }
 </div>

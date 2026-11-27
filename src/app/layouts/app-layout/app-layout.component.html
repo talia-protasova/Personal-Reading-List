@@ -3,7 +3,7 @@
   <header class="app-layout__header">
     <app-logo class="app-layout__brand" />
     <span class="app-layout__context"
-      >Your reading space <span class="app-layout__guest">Guest preview</span></span
+      >Your reading space <span class="app-layout__guest">Guest session</span></span
     >
     <app-theme-switcher />
     <button
@@ -27,33 +27,16 @@
     class="app-layout__sidebar"
     [class.app-layout__sidebar--open]="navigationOpen()"
   >
-    <nav aria-label="Library navigation">
-      <ul class="app-layout__links">
-        @for (item of navigation; track item.path) {
-          <li>
-            <a
-              class="app-layout__link"
-              [routerLink]="item.path"
-              routerLinkActive="app-layout__link--active"
-              [routerLinkActiveOptions]="{ exact: true }"
-              ariaCurrentWhenActive="page"
-              (click)="closeNavigation()"
-            >
-              <svg lucideLibraryBig aria-hidden="true"></svg>{{ item.label }}
-            </a>
-          </li>
-        }
-      </ul>
-    </nav>
-    <div class="app-layout__note o-stack">
-      <p>A glimpse of your future shelves.</p>
-      <p>Reading, notes and personal collections are on their way.</p>
-    </div>
+    <app-library-navigation (navigate)="closeNavigation()" />
+    <p class="app-layout__note">
+      Changes stay in this browser tab’s guest session. No account is required.
+    </p>
     <a class="app-layout__home" routerLink="/"
       ><svg lucideArrowLeft aria-hidden="true"></svg>Back to Bookshelf</a
     >
   </aside>
   <main #mainContent id="main-content" class="app-layout__main" tabindex="-1" appRouteFocus>
+    <app-library-feedback />
     <router-outlet />
   </main>
 </div>

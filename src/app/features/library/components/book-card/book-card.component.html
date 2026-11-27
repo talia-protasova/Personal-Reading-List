@@ -1,0 +1,26 @@
+<article class="book-card">
+  <a class="book-card__link" [routerLink]="paths.book(item().entry.id)">
+    <app-book-cover
+      [title]="item().book.title"
+      [author]="item().author"
+      [coverUrl]="item().book.coverUrl"
+    />
+    @if (headingLevel() === 2) {
+      <h2 class="book-card__title">{{ item().book.title }}</h2>
+    } @else {
+      <h3 class="book-card__title">{{ item().book.title }}</h3>
+    }
+    <p class="book-card__author">{{ item().author }}</p>
+  </a>
+  <p class="book-card__status">
+    {{ item().statusLabel }}
+    @if (item().entry.rating; as rating) {
+      · {{ rating }} / 5 stars
+    }
+  </p>
+  @if (item().entry.status === 'currently-reading') {
+    @if (item().progress; as progress) {
+      <app-progress label="Reading progress" [value]="progress.value" [max]="progress.max" />
+    }
+  }
+</article>

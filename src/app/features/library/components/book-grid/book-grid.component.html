@@ -1,0 +1,5 @@
+<ul class="book-grid" role="list">
+  @for (item of items(); track item.entry.id) {
+    <li class="book-grid__item"><app-book-card [item]="item" [headingLevel]="headingLevel()" /></li>
+  }
+</ul>

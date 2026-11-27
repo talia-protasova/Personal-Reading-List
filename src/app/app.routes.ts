@@ -5,16 +5,7 @@ export const routes: Routes = [
     path: 'guest',
     loadComponent: () =>
       import('./layouts/app-layout/app-layout.component').then((m) => m.AppLayoutComponent),
-    children: [
-      {
-        path: '',
-        loadComponent: () =>
-          import('./features/library/pages/library-overview/library-overview.component').then(
-            (m) => m.LibraryOverviewComponent,
-          ),
-        title: 'Guest library — Bookshelf',
-      },
-    ],
+    loadChildren: () => import('./features/library/library.routes').then((m) => m.LIBRARY_ROUTES),
   },
   {
     path: '',

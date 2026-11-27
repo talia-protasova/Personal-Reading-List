@@ -6,12 +6,14 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { LucideMenu, LucideX, LucideLibraryBig, LucideArrowLeft } from '@lucide/angular';
+import { LucideMenu, LucideX, LucideArrowLeft } from '@lucide/angular';
 import { LogoComponent } from '../../shared/ui/logo/logo.component';
 import { ThemeSwitcherComponent } from '../../shared/ui/theme-switcher/theme-switcher.component';
 import { SkipLinkDirective } from '../../shared/ui/skip-link/skip-link.directive';
+import { LibraryNavigationComponent } from '../../features/library/components/library-navigation/library-navigation.component';
+import { LibraryFeedbackComponent } from '../../features/library/components/library-feedback/library-feedback.component';
 import { RouteFocusDirective } from '../../core/routing/route-focus.directive';
 
 @Component({
@@ -19,15 +21,15 @@ import { RouteFocusDirective } from '../../core/routing/route-focus.directive';
   host: { '(document:keydown.escape)': 'closeWithEscape()' },
   imports: [
     RouterLink,
-    RouterLinkActive,
     RouterOutlet,
+    LibraryNavigationComponent,
+    LibraryFeedbackComponent,
     LogoComponent,
     ThemeSwitcherComponent,
     SkipLinkDirective,
     RouteFocusDirective,
     LucideMenu,
     LucideX,
-    LucideLibraryBig,
     LucideArrowLeft,
   ],
   templateUrl: './app-layout.component.html',
@@ -36,7 +38,6 @@ import { RouteFocusDirective } from '../../core/routing/route-focus.directive';
 })
 export class AppLayoutComponent {
   protected readonly navigationOpen = signal(false);
-  protected readonly navigation = [{ label: 'Library', path: '/guest' }] as const;
   private readonly mainContent = viewChild.required<ElementRef<HTMLElement>>('mainContent');
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
 

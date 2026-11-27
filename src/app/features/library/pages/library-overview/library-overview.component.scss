@@ -1,41 +1,33 @@
 @use 'styles/tools' as tools;
 
 .library {
-  gap: var(--space-10);
+  display: grid;
+  gap: var(--space-8);
   max-inline-size: var(--library-max-width);
   margin-inline: auto;
+}
+
+.library__heading,
+.library__empty {
+  display: grid;
+  gap: var(--space-4);
 }
 
 .library__heading h1 {
   font-size: var(--text-3xl);
 }
 
-.library__heading p {
-  color: var(--color-text-secondary);
-}
-
-.library__notice {
-  gap: var(--space-2);
-  padding-block: var(--space-5);
-  padding-inline: var(--space-6);
-  border-inline-start: 0.1875rem solid var(--color-accent);
-  background-color: var(--color-bg-secondary);
-}
-
-.library__notice h2 {
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  font-weight: var(--font-medium);
-}
-
-.library__notice p {
-  max-inline-size: 75ch;
-  color: var(--color-text-secondary);
+.library__context {
+  max-inline-size: 65ch;
   font-size: var(--text-sm);
+  color: var(--color-text-secondary);
 }
 
-.library__selection {
+.library__section {
+  display: grid;
   gap: var(--space-6);
+  padding-block-end: var(--space-8);
+  border-block-end: 0.0625rem solid var(--color-border-subtle);
 }
 
 .library__section-heading {
@@ -43,48 +35,14 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 
 .library__section-heading h2 {
   font-size: var(--text-xl);
 }
 
-.library__section-heading span {
-  font-size: var(--text-sm);
-  color: var(--color-text-tertiary);
-}
-
-.library__books {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr));
-  align-items: start;
-  gap: var(--space-8) var(--space-6);
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.library__book {
-  min-inline-size: 0;
-}
-
-.library__metadata {
-  gap: var(--space-1);
-}
-
-.library__metadata h3 {
-  font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
-}
-
-.library__metadata p {
-  color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-}
-
-@include tools.from(md) {
-  .library__books {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
-  }
+.library__section-heading a {
+  min-block-size: 2.75rem;
+  padding-block: var(--space-2);
 }

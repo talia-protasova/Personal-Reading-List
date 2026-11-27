@@ -1,0 +1,29 @@
+@use 'styles/tools' as tools;
+
+.book-card {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.book-card__link {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.book-card__link:hover .book-card__title {
+  text-decoration: underline;
+}
+
+.book-card__title {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+}
+
+.book-card__author,
+.book-card__status {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}

@@ -1,0 +1,85 @@
+<div class="library-toolbar">
+  <label class="field library-toolbar__search"
+    >Search this library
+    <input
+      class="field__control"
+      type="search"
+      #queryControl
+      [value]="filters().query"
+      (input)="changeFilter('query', queryControl.value)"
+      placeholder="Title, author or personal notes"
+    />
+  </label>
+  <details class="library-toolbar__options">
+    <summary>Filter and sort books</summary>
+    <div class="library-toolbar__fields">
+      <label class="field"
+        >Genre<select
+          class="field__control"
+          #genreControl
+          [value]="filters().genre"
+          (change)="changeFilter('genre', genreControl.value)"
+        >
+          <option value="">All genres</option>
+          @for (genre of genres(); track genre) {
+            <option [value]="genre">{{ genre }}</option>
+          }
+        </select></label
+      >
+      <label class="field"
+        >Author<select
+          class="field__control"
+          #authorControl
+          [value]="filters().author"
+          (change)="changeFilter('author', authorControl.value)"
+        >
+          <option value="">All authors</option>
+          @for (author of authors(); track author) {
+            <option [value]="author">{{ author }}</option>
+          }
+        </select></label
+      >
+      <label class="field"
+        >Rating<select
+          class="field__control"
+          #ratingControl
+          [value]="filters().rating"
+          (change)="changeFilter('rating', ratingControl.value)"
+        >
+          <option value="">All ratings</option>
+          @for (rating of ratings(); track rating) {
+            <option [value]="rating === null ? 'unrated' : rating">
+              {{ rating === null ? 'Unrated' : rating + ' stars' }}
+            </option>
+          }
+        </select></label
+      >
+      <label class="field"
+        >Sort by<select
+          class="field__control"
+          #sortControl
+          [value]="sort()"
+          (change)="changeSort(sortControl.value)"
+        >
+          @for (option of sorts; track option.id) {
+            <option [value]="option.id">{{ option.label }}</option>
+          }
+        </select></label
+      >
+      <label class="field"
+        >Direction<select
+          class="field__control"
+          #directionControl
+          [value]="direction()"
+          (change)="changeDirection(directionControl.value)"
+        >
+          <option value="ascending">Ascending</option>
+          <option value="descending">Descending</option>
+        </select></label
+      >
+    </div>
+  </details>
+  <button class="button button--ghost" type="button" (click)="resetRequested.emit()">
+    Reset search, filters and sort
+  </button>
+</div>

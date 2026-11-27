@@ -1,0 +1,123 @@
+<div class="book-detail">
+  <a [routerLink]="paths.overview">Back to your library</a>
+  @if (item(); as item) {
+    <div class="book-detail__composition">
+      <app-book-cover
+        class="book-detail__cover"
+        [title]="item.book.title"
+        [author]="item.author"
+        [coverUrl]="item.book.coverUrl"
+        loading="eager"
+      />
+      <div class="book-detail__content">
+        <header class="book-detail__heading">
+          <h1>{{ item.book.title }}</h1>
+          <p>{{ item.author }}</p>
+        </header>
+        <p class="book-detail__description">
+          {{ item.book.description ?? 'A description is not available for this edition.' }}
+        </p>
+        <dl class="book-detail__facts">
+          @for (fact of facts(); track fact.label) {
+            <div>
+              <dt>{{ fact.label }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+          }
+        </dl>
+        <section class="book-detail__reading" aria-labelledby="reading-heading">
+          <h2 id="reading-heading">Your reading</h2>
+          <label class="field"
+            >Reading status<select
+              #statusControl
+              class="field__control"
+              [value]="item.entry.status"
+              (change)="changeStatus(statusControl.value)"
+            >
+              @for (status of statuses; track status.id) {
+                <option [value]="status.id" [selected]="status.id === item.entry.status">
+                  {{ status.label }}
+                </option>
+              }
+            </select></label
+          >
+          @if (item.progress; as progress) {
+            <app-progress
+              label="Recorded reading progress"
+              [value]="progress.value"
+              [max]="progress.max"
+            />
+            <p class="book-detail__note">
+              Progress is seeded demonstration data and cannot be edited yet. Status changes
+              preserve this record.
+            </p>
+          }
+          <p>
+            {{ item.entry.rating ? 'Rating: ' + item.entry.rating + ' / 5 stars' : 'Not rated' }}
+          </p>
+          @if (item.entry.notes) {
+            <h3>Personal notes</h3>
+            <p class="book-detail__notes">{{ item.entry.notes }}</p>
+          }
+          <dl class="book-detail__facts">
+            <div>
+              <dt>Added</dt>
+              <dd>{{ item.entry.addedAt + 'T00:00:00Z' | date: 'mediumDate' : 'UTC' }}</dd>
+            </div>
+            @if (item.entry.startedAt) {
+              <div>
+                <dt>Started</dt>
+                <dd>{{ item.entry.startedAt + 'T00:00:00Z' | date: 'mediumDate' : 'UTC' }}</dd>
+              </div>
+            }
+            @if (item.entry.finishedAt) {
+              <div>
+                <dt>Last recorded completion</dt>
+                <dd>{{ item.entry.finishedAt + 'T00:00:00Z' | date: 'mediumDate' : 'UTC' }}</dd>
+              </div>
+            }
+            @if (item.entry.readCount > 1) {
+              <div>
+                <dt>Recorded read count</dt>
+                <dd>{{ item.entry.readCount }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+        <section class="book-detail__collections" aria-labelledby="membership-heading">
+          <h2 id="membership-heading">Collections</h2>
+          <p>A book can belong to more than one collection.</p>
+          @for (collection of memberships(); track collection.id) {
+            <label class="book-detail__membership"
+              ><input
+                #membership
+                type="checkbox"
+                [checked]="collection.included"
+                (change)="library.setMembership(item.entry.id, collection.id, membership.checked)"
+              />{{ collection.name }}</label
+            >
+          }
+          <a [routerLink]="paths.collections">Create or manage collections</a>
+        </section>
+        <button
+          type="button"
+          class="button button--ghost book-detail__remove"
+          #removeButton
+          (click)="confirmation.open(removeButton)"
+        >
+          Remove from library
+        </button>
+      </div>
+    </div>
+    <app-confirmation
+      #confirmation
+      heading="Remove this book?"
+      description="This removes the book, its reading information and its membership in every collection from your guest library."
+      confirmLabel="Remove book"
+      (confirmed)="remove()"
+    />
+  } @else {
+    <h1>Book not found</h1>
+    <p>This book is not in your guest library. It may have been removed.</p>
+  }
+</div>

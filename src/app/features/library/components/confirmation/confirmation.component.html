@@ -1,0 +1,17 @@
+<dialog
+  #dialog
+  class="confirmation"
+  aria-labelledby="confirmation-heading"
+  aria-describedby="confirmation-description"
+>
+  <h2 id="confirmation-heading">{{ heading() }}</h2>
+  <p id="confirmation-description">{{ description() }}</p>
+  <div class="confirmation__actions">
+    <button type="button" class="button button--secondary" autofocus (click)="cancel()">
+      Cancel
+    </button>
+    <button type="button" class="button button--primary" (click)="confirm()">
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</dialog>

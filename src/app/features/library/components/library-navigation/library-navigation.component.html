@@ -1,0 +1,52 @@
+<nav class="library-navigation" aria-label="Library navigation">
+  <h2 class="library-navigation__heading">Library</h2>
+  <ul class="library-navigation__links" role="list">
+    <li>
+      <a
+        class="library-navigation__link"
+        [routerLink]="paths.overview"
+        routerLinkActive="library-navigation__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        (click)="navigate.emit()"
+        >All Books <span>{{ library.total() }}</span></a
+      >
+    </li>
+    @for (shelf of library.shelves(); track shelf.id) {
+      <li>
+        <a
+          class="library-navigation__link"
+          [routerLink]="paths.shelf(shelf.id)"
+          routerLinkActive="library-navigation__link--active"
+          ariaCurrentWhenActive="page"
+          (click)="navigate.emit()"
+          >{{ shelf.label }} <span>{{ shelf.count }}</span></a
+        >
+      </li>
+    }
+  </ul>
+  <h2 class="library-navigation__heading">Collections</h2>
+  <ul class="library-navigation__links" role="list">
+    @for (collection of library.collections(); track collection.id) {
+      <li>
+        <a
+          class="library-navigation__link"
+          [routerLink]="paths.collection(collection.id)"
+          routerLinkActive="library-navigation__link--active"
+          ariaCurrentWhenActive="page"
+          (click)="navigate.emit()"
+          >{{ collection.name }} <span>{{ collection.entryIds.length }}</span></a
+        >
+      </li>
+    }
+  </ul>
+  <a
+    class="library-navigation__link"
+    [routerLink]="paths.collections"
+    routerLinkActive="library-navigation__link--active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    ariaCurrentWhenActive="page"
+    (click)="navigate.emit()"
+    >Create or manage collections</a
+  >
+</nav>

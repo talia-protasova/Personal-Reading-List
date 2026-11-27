@@ -1,0 +1,25 @@
+@use 'styles/tools' as tools;
+
+.library-toolbar {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  border-block: 0.0625rem solid var(--color-border);
+}
+
+.library-toolbar__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+}
+
+.library-toolbar__options summary {
+  min-block-size: 2.75rem;
+  padding-block: var(--space-2);
+  cursor: pointer;
+}
+
+.library-toolbar .button {
+  justify-self: start;
+}

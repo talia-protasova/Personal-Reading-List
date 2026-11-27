@@ -1,0 +1,58 @@
+@use 'styles/tools' as tools;
+
+.collections {
+  display: grid;
+  gap: var(--space-8);
+  max-inline-size: var(--library-max-width);
+  margin-inline: auto;
+}
+
+.collections__heading,
+.collections__form {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: var(--content-max-width);
+}
+
+.collections__heading h1 {
+  font-size: var(--text-3xl);
+}
+
+.collections__form {
+  padding-block: var(--space-6);
+  border-block: 0.0625rem solid var(--color-border);
+}
+
+.collections__form p {
+  font-size: var(--text-sm);
+}
+
+.collections__error {
+  color: var(--color-text-primary);
+  font-weight: var(--font-semibold);
+}
+
+.collections__list {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collections__item {
+  display: grid;
+  gap: var(--space-4);
+  padding-block-end: var(--space-6);
+  border-block-end: 0.0625rem solid var(--color-border-subtle);
+}
+
+.collections__item h2 {
+  font-size: var(--text-xl);
+}
+
+.collections__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

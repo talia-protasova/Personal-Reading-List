@@ -1,0 +1,86 @@
+@use 'styles/tools' as tools;
+
+.book-detail {
+  display: grid;
+  gap: var(--space-8);
+  max-inline-size: var(--library-max-width);
+  margin-inline: auto;
+}
+
+.book-detail__composition,
+.book-detail__content,
+.book-detail__heading,
+.book-detail__reading,
+.book-detail__collections {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  min-inline-size: 0;
+}
+
+.book-detail__cover {
+  display: block;
+  inline-size: min(100%, 15rem);
+}
+
+.book-detail__heading h1 {
+  font-size: var(--text-3xl);
+}
+
+.book-detail__description,
+.book-detail__notes {
+  max-inline-size: 65ch;
+  font-family: var(--font-serif);
+  white-space: pre-line;
+}
+
+.book-detail__facts {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.book-detail__facts dt {
+  font-weight: var(--font-semibold);
+}
+
+.book-detail__facts dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.book-detail__reading,
+.book-detail__collections {
+  padding-block: var(--space-6);
+  border-block-start: 0.0625rem solid var(--color-border);
+}
+
+.book-detail__membership {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 2.75rem;
+  cursor: pointer;
+}
+
+.book-detail__membership input {
+  flex-shrink: 0;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  accent-color: var(--color-accent);
+}
+
+.book-detail__note {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.book-detail__remove {
+  justify-self: start;
+}
+
+@include tools.from(md) {
+  .book-detail__composition {
+    grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+    gap: var(--space-10);
+  }
+}
