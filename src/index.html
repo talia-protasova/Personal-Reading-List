@@ -2,13 +2,60 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <base href="/" />
     <script src="theme-init.js"></script>
     <title>Bookshelf</title>
-    <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   </head>
   <body>
-    <app-root></app-root>
+    <app-root>
+      <div class="bootstrap-loader">
+        <div class="book-loader book-loader--fullscreen" role="status">
+          <svg class="book-loader__book" viewBox="0 0 120 88" aria-hidden="true" focusable="false">
+            <path
+              class="book-loader__cover"
+              d="M60 25 C44 15 23 15 8 21 V72 C25 66 44 68 60 79 C76 68 95 66 112 72 V21 C97 15 76 15 60 25Z"
+            />
+            <path
+              class="book-loader__paper"
+              d="M60 22 C45 10 25 10 13 16 V65 C29 59 46 63 60 74Z"
+            />
+            <path
+              class="book-loader__paper"
+              d="M60 22 C75 10 95 10 107 16 V65 C91 59 74 63 60 74Z"
+            />
+            <g class="book-loader__lines">
+              <path
+                d="M23 27 Q39 23 50 31 M23 35 Q39 31 50 39 M23 43 Q39 39 50 47 M23 51 Q35 48 43 52"
+              />
+              <path
+                d="M70 31 Q81 23 97 27 M70 39 Q81 31 97 35 M70 47 Q81 39 97 43 M70 55 Q81 47 90 50"
+              />
+            </g>
+            <g class="book-loader__page book-loader__page--1">
+              <path
+                class="book-loader__paper"
+                d="M60 22 C75 10 95 10 107 16 V65 C91 59 74 63 60 74Z"
+              />
+            </g>
+            <g class="book-loader__page book-loader__page--2">
+              <path
+                class="book-loader__paper"
+                d="M60 22 C75 10 95 10 107 16 V65 C91 59 74 63 60 74Z"
+              />
+            </g>
+            <g class="book-loader__page book-loader__page--3">
+              <path
+                class="book-loader__paper"
+                d="M60 22 C75 10 95 10 107 16 V65 C91 59 74 63 60 74Z"
+              />
+            </g>
+            <path class="book-loader__spine" d="M60 23 V74" />
+          </svg>
+          <span class="book-loader__label">Opening your bookshelf…</span>
+        </div>
+      </div>
+    </app-root>
   </body>
 </html>

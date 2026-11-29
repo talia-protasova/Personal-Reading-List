@@ -1,0 +1,103 @@
+<div class="book-search">
+  <header class="book-search__heading">
+    <h1>Find books</h1>
+    <p>Search Open Library and add a book to your reading life.</p>
+  </header>
+  <form class="book-search__form" (submit)="submit($event)" novalidate>
+    <label class="field"
+      >Search by<select
+        #modeControl
+        class="field__control"
+        [value]="mode()"
+        (change)="changeMode(modeControl.value)"
+      >
+        <option value="title">Title</option>
+        <option value="author">Author</option>
+        <option value="isbn">ISBN</option>
+      </select></label
+    >
+    <label class="field book-search__query"
+      >{{ mode() === 'isbn' ? 'ISBN' : mode() === 'author' ? 'Author' : 'Book title'
+      }}<input
+        #queryInput
+        class="field__control"
+        type="search"
+        name="q"
+        [value]="query()"
+        (input)="changeQuery(queryInput.value)"
+        [attr.aria-invalid]="validation() ? 'true' : null"
+        [attr.aria-describedby]="validation() ? 'search-validation' : null"
+    /></label>
+    <button class="button button--primary" type="submit">Search</button>
+    @if (validation()) {
+      <p id="search-validation" class="book-search__validation">{{ validation() }}</p>
+    }
+  </form>
+  <p class="book-search__feedback" role="status">
+    @for (message of feedback(); track message.id) {
+      <span>{{ message.text }}</span>
+    }
+  </p>
+  @let state = search.state();
+  @if (state.kind === 'idle') {
+    <p class="book-search__guidance">Have a book in mind? Search by title, author or ISBN.</p>
+  }
+  @if (state.kind === 'error' && state.error.kind !== 'invalid-query') {
+    <div class="book-search__error">
+      <p role="alert">{{ errorMessage(state.error) }}</p>
+      <button
+        class="button button--secondary"
+        type="button"
+        (click)="queryInput.focus(); search.retry()"
+      >
+        Try search again
+      </button>
+    </div>
+  }
+  @if (state.kind === 'loading') {
+    <app-book-loader label="Looking for books…" [announce]="false" />
+  }
+  <ul
+    class="book-search__results"
+    aria-label="Search results"
+    role="list"
+    [attr.aria-busy]="state.kind === 'loading' || state.kind === 'loading-more'"
+  >
+    @for (result of search.results(); track resultScope() + ':' + result.book.source.workId) {
+      <li><app-search-result [result]="result" /></li>
+    }
+  </ul>
+  @if (
+    state.kind === 'ready' || state.kind === 'loading-more' || state.kind === 'pagination-error'
+  ) {
+    @if (state.hasMore || state.page > 1) {
+      <div class="book-search__pagination">
+        <button
+          #moreButton
+          type="button"
+          class="button button--secondary"
+          [attr.aria-disabled]="state.kind === 'loading-more' || !state.hasMore"
+          (click)="state.kind === 'pagination-error' ? retryPage() : loadMore()"
+        >
+          {{
+            state.kind === 'loading-more'
+              ? 'Loading more…'
+              : state.kind === 'pagination-error'
+                ? 'Try loading more again'
+                : !state.hasMore
+                  ? 'All results loaded'
+                  : 'Load more'
+          }}
+        </button>
+        @if (state.kind === 'loading-more') {
+          <app-book-loader variant="inline" label="Loading more books…" [announce]="false" />
+        }
+        @if (state.kind === 'pagination-error') {
+          <p role="alert">{{ errorMessage(state.error) }}</p>
+        }
+      </div>
+    } @else if (state.results.length) {
+      <p class="book-search__guidance">You’ve reached the end of these results.</p>
+    }
+  }
+</div>

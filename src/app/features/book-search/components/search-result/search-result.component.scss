@@ -1,0 +1,123 @@
+@use 'styles/tools' as tools;
+
+.search-result {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-block-end: 0.0625rem solid var(--color-border-subtle);
+}
+
+.search-result__cover,
+.search-result__content {
+  min-inline-size: 0;
+}
+
+.search-result__content {
+  display: grid;
+  gap: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.search-result__content h2 {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.search-result__metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.search-result__metadata:empty {
+  display: none;
+}
+
+.search-result__source {
+  font-size: var(--text-sm);
+  justify-self: start;
+}
+
+.search-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.search-result__actions,
+.search-result__in-library,
+.search-result__error,
+.search-result__status,
+.search-result__confirmation,
+.search-result > .search-result__metadata {
+  grid-column: 1 / -1;
+}
+
+.search-result__actions .field {
+  flex: 1 1 12rem;
+}
+
+.search-result__actions button[aria-disabled='true'] {
+  cursor: wait;
+}
+
+.search-result__in-library {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+// Keep the live region mounted without an empty grid row between operations.
+.search-result__status:empty {
+  position: absolute;
+}
+
+.search-result__error {
+  color: var(--color-error);
+}
+
+.search-result__confirmation {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-block-start: 0.0625rem solid var(--color-border);
+}
+
+.search-result__confirmation h3 {
+  font-size: var(--text-base);
+}
+
+.search-result__decisions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@include tools.from(md) {
+  .search-result__cover {
+    grid-row: 1 / span 2;
+  }
+
+  .search-result__actions,
+  .search-result__in-library,
+  .search-result__error,
+  .search-result__status,
+  .search-result__confirmation,
+  .search-result > .search-result__metadata {
+    grid-column: 2;
+  }
+
+  .search-result {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .search-result__actions .field {
+    flex: 0 1 16rem;
+  }
+}

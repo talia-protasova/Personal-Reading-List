@@ -91,7 +91,7 @@ export class LibraryOverviewComponent {
   );
   constructor() {
     const title = inject(Title);
-    effect(() => title.setTitle(`${this.heading()} — Bookshelf`));
+    effect(() => title.setTitle(`${this.heading()}: Bookshelf`));
   }
   protected reset(): void {
     this.filters.set(EMPTY_FILTERS);

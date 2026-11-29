@@ -40,9 +40,9 @@ h2 {
   font-weight: var(--font-regular);
 }
 
+// The unchanged host already supplies the secondary text color.
 .hero__description {
   max-inline-size: 42ch;
-  color: var(--color-text-secondary);
 }
 
 .hero__actions {
@@ -250,6 +250,13 @@ h2 {
 
   .reading {
     padding-block: var(--space-16);
+  }
+}
+
+// A narrow-only correction leaves the approved wider composition untouched.
+@media (width < tools.breakpoint(md)) {
+  .heading-break {
+    display: none;
   }
 }
 

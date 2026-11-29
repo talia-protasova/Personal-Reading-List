@@ -1,4 +1,8 @@
 @if (library.notice()) {
   <p class="library-feedback__notice" role="alert">{{ library.notice() }}</p>
 }
-<p class="library-feedback__status" role="status">{{ library.message() }}</p>
+<p class="library-feedback__status" role="status">
+  @for (announcement of library.announcements(); track announcement.id) {
+    <span>{{ announcement.text }}</span>
+  }
+</p>

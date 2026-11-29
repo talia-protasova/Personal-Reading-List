@@ -1,16 +1,34 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { GuestLibraryRepository } from '../data-access/guest-library.repository';
 import { Library, LibraryBook } from '../models/library.model';
-import { ReadingStatus, READING_STATUSES, statusLabel } from '../models/reading-status.model';
-import { collectionNameError } from '../utils/library-validation';
+import {
+  ReadingStatus,
+  READING_STATUSES,
+  isReadingStatus,
+  statusLabel,
+} from '../models/reading-status.model';
+import { collectionNameError, isLibrary } from '../utils/library-validation';
+import { CatalogBook } from '../models/book.model';
+import { DuplicateMatch, findDuplicate } from '../utils/book-duplicates';
+export type AddBookResult =
+  | { readonly kind: 'added'; readonly entryId: string }
+  | { readonly kind: 'confirmed' | 'possible'; readonly duplicate: DuplicateMatch }
+  | { readonly kind: 'invalid' };
 @Injectable({ providedIn: 'root' })
 export class LibraryService {
   private readonly repository = inject(GuestLibraryRepository);
   private readonly state = signal<Library>({ books: [], entries: [], collections: [] });
   private readonly noticeState = signal('');
-  private readonly messageState = signal('');
+  private readonly messageState = signal<{ readonly id: number; readonly text: string } | null>(
+    null,
+  );
   readonly notice = this.noticeState.asReadonly();
-  readonly message = this.messageState.asReadonly();
+  readonly message = computed(() => this.messageState()?.text ?? '');
+  // One transient event per successful mutation; never persisted with library data.
+  readonly announcements = computed(() => {
+    const message = this.messageState();
+    return message ? [message] : [];
+  });
   readonly collections = computed(() => this.state().collections);
   readonly items = computed<readonly LibraryBook[]>(() => {
     const books = new Map(this.state().books.map((book) => [book.id, book]));
@@ -60,7 +78,53 @@ export class LibraryService {
   private update(library: Library, message: string): void {
     this.state.set(library);
     this.noticeState.set(this.repository.save(library));
-    this.messageState.set(message);
+    this.messageState.update((previous) => ({ id: (previous?.id ?? 0) + 1, text: message }));
+  }
+  duplicate(book: CatalogBook): DuplicateMatch {
+    return findDuplicate(book, this.items());
+  }
+  addBook(
+    book: CatalogBook,
+    status: ReadingStatus = 'want-to-read',
+    allowPossibleDuplicate = false,
+  ): AddBookResult {
+    if (
+      !isReadingStatus(status) ||
+      !book.source ||
+      !isLibrary({ books: [{ ...book, id: 'candidate' }], entries: [], collections: [] })
+    )
+      return { kind: 'invalid' };
+    const duplicate = this.duplicate(book);
+    if (
+      duplicate.kind === 'confirmed' ||
+      (duplicate.kind === 'possible' && !allowPossibleDuplicate)
+    )
+      return { kind: duplicate.kind, duplicate };
+    const bookId = crypto.randomUUID();
+    const entryId = crypto.randomUUID();
+    // Addition assigns a status, not a historical reading event or completion date.
+    const entry = {
+      id: entryId,
+      bookId,
+      status,
+      progress: null,
+      rating: null,
+      notes: null,
+      addedAt: new Date().toLocaleDateString('en-CA'),
+      startedAt: null,
+      finishedAt: null,
+      progressUpdatedAt: null,
+      readCount: 0,
+    };
+    this.update(
+      {
+        ...this.state(),
+        books: [...this.state().books, structuredClone({ ...book, id: bookId })],
+        entries: [...this.state().entries, entry],
+      },
+      `Book added to ${statusLabel(status)}.`,
+    );
+    return { kind: 'added', entryId };
   }
   moveEntry(id: string, status: ReadingStatus): void {
     const current = this.state().entries.find((entry) => entry.id === id);

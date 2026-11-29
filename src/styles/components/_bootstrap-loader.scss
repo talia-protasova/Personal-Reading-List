@@ -1,0 +1,9 @@
+@use '../tools' as tools;
+
+// Angular replaces app-root's fallback children when it mounts.
+.bootstrap-loader {
+  @include tools.book-loader;
+
+  background: var(--color-bg-primary);
+  font-family: var(--font-sans);
+}

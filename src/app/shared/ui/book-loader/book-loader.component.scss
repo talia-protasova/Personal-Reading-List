@@ -1,0 +1,7 @@
+@use 'styles/tools' as tools;
+
+:host {
+  display: block;
+}
+
+@include tools.book-loader;

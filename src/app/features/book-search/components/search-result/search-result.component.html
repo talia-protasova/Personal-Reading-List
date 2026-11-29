@@ -1,0 +1,123 @@
+<article class="search-result">
+  <app-book-cover
+    class="search-result__cover"
+    [title]="book().title"
+    [author]="author()"
+    [coverUrl]="book().coverUrl"
+  />
+  <div class="search-result__content">
+    <h2>{{ book().title }}</h2>
+    @if (author()) {
+      <p>{{ author() }}</p>
+    }
+    <p class="search-result__metadata">
+      @if (book().source.firstPublishYear !== null) {
+        <span>First published {{ book().source.firstPublishYear }}</span>
+      }
+      @if (book().publishedDate) {
+        <span>Edition: {{ book().publishedDate }}</span>
+      }
+      @if (book().pageCount !== null) {
+        <span>{{ book().pageCount }} pages</span>
+      }
+    </p>
+    <a class="search-result__source" [href]="book().source.url">View on Open Library</a>
+  </div>
+  @if (duplicate().kind === 'confirmed' && existing(); as existing) {
+    <div class="search-result__in-library">
+      <p>In your library · {{ existing.statusLabel }}</p>
+      <a
+        #existingLink
+        [routerLink]="paths.book(existing.entry.id)"
+        [attr.aria-label]="'View your book: ' + existing.book.title"
+        >View your book</a
+      >
+    </div>
+  } @else {
+    <div class="search-result__actions" [attr.aria-busy]="pending()">
+      <label class="field"
+        >Reading status<select
+          #statusControl
+          class="field__control"
+          [value]="status()"
+          [disabled]="pending() || confirming()"
+          [attr.aria-label]="'Reading status for ' + book().title"
+          (change)="changeStatus(statusControl.value)"
+        >
+          @for (option of statuses; track option.id) {
+            <option [value]="option.id" [selected]="status() === option.id">
+              {{ option.label }}
+            </option>
+          }
+        </select></label
+      >
+      <button
+        #addButton
+        class="button button--primary"
+        type="button"
+        [attr.aria-disabled]="pending() || confirming()"
+        [attr.aria-label]="(pending() ? 'Checking edition' : 'Add book') + ': ' + book().title"
+        (click)="add()"
+      >
+        {{ pending() ? 'Checking edition' : 'Add book' }}
+      </button>
+    </div>
+  }
+  <div class="search-result__status" role="status">
+    @if (pending()) {
+      <app-book-loader variant="inline" label="Finding the matching edition…" [announce]="false" />
+    }
+  </div>
+  @if (error()) {
+    <p class="search-result__error" role="alert">{{ error() }}</p>
+  }
+  @if (confirming()) {
+    <section
+      class="search-result__confirmation"
+      aria-label="Possible duplicate"
+      tabindex="-1"
+      (keydown.escape)="cancel()"
+    >
+      <h3>Is this a different book?</h3>
+      <p>
+        A similar title and author are already in your library. Adding anyway keeps both entries.
+      </p>
+      @if (existing(); as existing) {
+        <p>
+          <strong>In your library:</strong> {{ existing.book.title }}
+          @if (existing.author) {
+            by {{ existing.author }}
+          }
+          · {{ existing.statusLabel }}
+          @if (existing.book.publishedDate) {
+            · Published {{ existing.book.publishedDate }}
+          }
+          @if (existing.book.isbn13 || existing.book.isbn10) {
+            · ISBN {{ existing.book.isbn13 ?? existing.book.isbn10 }}
+          }
+        </p>
+      }
+      <p>
+        <strong>From Open Library:</strong> {{ book().title }}
+        @if (author()) {
+          by {{ author() }}
+        }
+        @if (book().publishedDate) {
+          · Edition {{ book().publishedDate }}
+        } @else if (book().source.firstPublishYear !== null) {
+          · First published {{ book().source.firstPublishYear }}
+        }
+        @if (book().isbn13 || book().isbn10) {
+          · ISBN {{ book().isbn13 ?? book().isbn10 }}
+        }
+      </p>
+      <div class="search-result__decisions">
+        <button #cancelButton type="button" class="button button--secondary" (click)="cancel()">
+          Cancel</button
+        ><button type="button" class="button button--primary" (click)="confirm()">
+          Add anyway
+        </button>
+      </div>
+    </section>
+  }
+</article>

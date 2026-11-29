@@ -2,6 +2,8 @@ import { Library } from '../models/library.model';
 import { isReadingStatus } from '../models/reading-status.model';
 import { normalizeSearch } from './library-filtering';
 import { READING_STATUSES } from '../models/reading-status.model';
+import { BookSource } from '../models/book.model';
+import { normalizeIsbn } from '../../../shared/utils/isbn';
 export const COLLECTION_NAME_LIMIT = 60;
 export function collectionNameError(
   name: string,
@@ -34,6 +36,24 @@ const date = (v: unknown): boolean =>
   new Date(v).toISOString().slice(0, 10) === v;
 const optionalDate = (v: unknown): boolean => v === null || date(v);
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+function isBookSource(value: unknown): value is BookSource {
+  if (!record(value)) return false;
+  const workId = value['workId'];
+  const editionId = value['editionId'];
+  const year = value['firstPublishYear'];
+  const coverId = value['coverId'];
+  return (
+    value['provider'] === 'open-library' &&
+    (workId === null || (typeof workId === 'string' && /^OL\d+W$/.test(workId))) &&
+    (editionId === null || (typeof editionId === 'string' && /^OL\d+M$/.test(editionId))) &&
+    (workId !== null || editionId !== null) &&
+    (year === null || (finite(year) && Number.isInteger(year) && year >= -9999 && year <= 9999)) &&
+    (coverId === null || (finite(coverId) && Number.isSafeInteger(coverId) && coverId > 0)) &&
+    strings(value['subjects']) &&
+    value['url'] ===
+      `https://openlibrary.org/${editionId ? 'books/' + editionId : 'works/' + workId}`
+  );
+}
 export function isLibrary(value: unknown): value is Library {
   if (
     !record(value) ||
@@ -57,7 +77,7 @@ export function isLibrary(value: unknown): value is Library {
       bookIds.has(book['id']) ||
       !string(book['title']) ||
       !strings(book['authors']) ||
-      !book['authors'].length ||
+      (!book['authors'].length && !isBookSource(book['source'])) ||
       !strings(book['genres']) ||
       !nullableString(book['coverUrl']) ||
       !nullableString(book['isbn10']) ||
@@ -65,6 +85,22 @@ export function isLibrary(value: unknown): value is Library {
       !nullableString(book['publishedDate']) ||
       !nullableString(book['publisher']) ||
       !nullableString(book['description']) ||
+      (book['source'] !== undefined && !isBookSource(book['source'])) ||
+      (isBookSource(book['source']) &&
+        ((book['isbn10'] !== null &&
+          (typeof book['isbn10'] !== 'string' ||
+            book['isbn10'].length !== 10 ||
+            normalizeIsbn(book['isbn10']) !== book['isbn10'])) ||
+          (book['isbn13'] !== null &&
+            (typeof book['isbn13'] !== 'string' ||
+              book['isbn13'].length !== 13 ||
+              normalizeIsbn(book['isbn13']) !== book['isbn13'])) ||
+          (book['source'].editionId === null &&
+            (book['isbn10'] !== null ||
+              book['isbn13'] !== null ||
+              book['pageCount'] !== null ||
+              book['publisher'] !== null ||
+              book['publishedDate'] !== null)))) ||
       !(
         book['pageCount'] === null ||
         (finite(book['pageCount']) && Number.isInteger(book['pageCount']) && book['pageCount'] > 0)

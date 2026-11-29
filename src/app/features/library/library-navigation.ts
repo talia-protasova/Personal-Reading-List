@@ -1,4 +1,5 @@
 export const LIBRARY_PATHS = {
+  search: '/guest/search',
   overview: '/guest',
   collections: '/guest/collections',
   shelf: (status: string): string => `/guest/shelves/${encodeURIComponent(status)}`,

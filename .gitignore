@@ -61,3 +61,6 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local agent workflow instructions
+/AGENTS.md

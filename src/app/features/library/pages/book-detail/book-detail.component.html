@@ -25,6 +25,9 @@
             </div>
           }
         </dl>
+        @if (item.book.source; as source) {
+          <a [href]="source.url">View on Open Library</a>
+        }
         <section class="book-detail__reading" aria-labelledby="reading-heading">
           <h2 id="reading-heading">Your reading</h2>
           <label class="field"

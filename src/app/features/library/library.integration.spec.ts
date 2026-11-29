@@ -38,7 +38,7 @@ describe('Functional guest library routes', () => {
     expect(root.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe(
       '/guest/shelves/currently-reading',
     );
-    expect(TestBed.inject(Title).getTitle()).toBe('Currently Reading — Bookshelf');
+    expect(TestBed.inject(Title).getTitle()).toBe('Currently Reading: Bookshelf');
     await harness.navigateByUrl('/guest/shelves/read');
     expect(root.querySelectorAll('app-book-card')).toHaveLength(33);
   });
@@ -191,5 +191,34 @@ describe('Functional guest library routes', () => {
     expect(TestBed.inject(LibraryService).collections()).toHaveLength(0);
     expect(TestBed.inject(LibraryService).total()).toBe(45);
     expect(document.activeElement).toBe(root.querySelector('main h1'));
+  });
+  it('keeps collapsed filter context through no results, resets and existing shelf reuse', async () => {
+    const harness = await RouterTestingHarness.create('/guest/shelves/read');
+    await harness.fixture.whenStable();
+    const root = harness.routeNativeElement!;
+    const genre = root.querySelector(
+      'label:has(option[value="Fiction"]) select',
+    ) as HTMLSelectElement;
+    genre.value = 'Fiction';
+    genre.dispatchEvent(new Event('change'));
+    harness.detectChanges();
+    expect(root.querySelector('summary')?.textContent).toContain('1 filter active');
+    await harness.navigateByUrl('/guest/shelves/want-to-read');
+    expect(root.querySelector('summary')?.textContent).toContain('1 filter active');
+    const query = root.querySelector('input[type="search"]') as HTMLInputElement;
+    query.value = 'no matching book for this query';
+    query.dispatchEvent(new Event('input'));
+    harness.detectChanges();
+    expect(root.textContent).toContain('No matching books');
+    expect(root.querySelector('summary')?.textContent).toContain('1 filter active');
+    const reset = Array.from(root.querySelectorAll('button')).find(
+      (button) => button.textContent?.trim() === 'Clear search and filters',
+    )!;
+    reset.click();
+    harness.detectChanges();
+    expect(root.querySelector('summary')?.textContent).not.toContain('active');
+    expect(query.value).toBe('');
+    await harness.navigateByUrl('/guest');
+    expect(root.querySelector('summary')?.textContent).not.toContain('active');
   });
 });
