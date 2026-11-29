@@ -2,7 +2,7 @@
 
 A personal reading tracker for discovering books, organising a personal library, tracking reading progress, and exploring reading habits over time.
 
-**Project status:** In development
+**Project status:** In development. Phase 4 completed.
 
 Implemented so far: the Angular and SCSS foundation, local variable fonts, persistent system/light/dark theme selection, an editorial landing page, and responsive public and application layouts. The guest library includes all 45 sample books, reading-status shelves, custom collections, book details, local search, sorting and filtering. Guests can change reading statuses, organise collection memberships and remove books. Changes are restored on refresh within the browser tab’s session. Find books searches the Open Library catalog separately from local library search. Account creation is not available yet.
 
@@ -139,7 +139,7 @@ Open Library work results aggregate many editions. The integration keeps first p
 
 ### Catalog request lifecycle
 
-Catalog search uses explicit submission rather than input-driven requests. This lets readers finish short titles or ISBNs, keeps feedback predictable and reduces provider traffic, with the trade-off of requiring a submit action. Search, pagination, selected ISBN lookup and manual retry share at least one second between request starts, with at most two requests in flight. A slow lookup does not serialize every later request behind its response. A 50-entry cache expires after five minutes; obsolete requests are cancelled, and errors are not cached or automatically retried. This budget applies within one browser client, not across all tabs or devices.
+Catalog search uses explicit submission rather than input-driven requests. This lets readers finish short titles or ISBNs, keeps feedback predictable and reduces provider traffic, with the trade-off of requiring a submit action. Search, pagination, selected ISBN lookup and manual retry share at least one second between request starts, with at most two requests in flight. A slow lookup does not serialize every later request behind its response. A 50-entry cache expires after five minutes; obsolete requests are cancelled, and errors are not cached or automatically retried. This budget applies within one browser client, not across all tabs or devices. Edition requests cache validated metadata independent of any caller; each subscriber merges it with its own book snapshot after request sharing.
 
 ### Signals and RxJS
 
