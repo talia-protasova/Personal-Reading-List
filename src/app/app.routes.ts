@@ -19,13 +19,13 @@ export const routes: Routes = [
         pathMatch: 'full',
         loadComponent: () =>
           import('./pages/landing/landing.component').then((m) => m.LandingComponent),
-        title: 'Bookshelf — Your reading life',
+        title: 'Bookshelf: Your reading life',
       },
       {
         path: '**',
         loadComponent: () =>
           import('./pages/not-found/not-found.component').then((m) => m.NotFoundComponent),
-        title: 'Page not found — Bookshelf',
+        title: 'Page not found: Bookshelf',
       },
     ],
   },

@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { LucideMenu, LucideX, LucideArrowLeft } from '@lucide/angular';
 import { LogoComponent } from '../../shared/ui/logo/logo.component';
 import { ThemeSwitcherComponent } from '../../shared/ui/theme-switcher/theme-switcher.component';
 import { SkipLinkDirective } from '../../shared/ui/skip-link/skip-link.directive';
@@ -28,9 +27,6 @@ import { RouteFocusDirective } from '../../core/routing/route-focus.directive';
     ThemeSwitcherComponent,
     SkipLinkDirective,
     RouteFocusDirective,
-    LucideMenu,
-    LucideX,
-    LucideArrowLeft,
   ],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.scss',

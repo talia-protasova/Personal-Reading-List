@@ -2,7 +2,7 @@
   <div class="hero__copy o-stack">
     <p class="hero__introduction">For the books that stay with you.</p>
     <h1 id="hero-heading" class="hero__heading">
-      Your reading life,<br /><em>beautifully organized.</em>
+      Your reading life, <br class="heading-break" /><em>beautifully organized.</em>
     </h1>
     <p class="hero__description">
       The ones you’ve read. The one you can’t put down. The next on your list. A personal space to
@@ -10,7 +10,19 @@
     </p>
     <div class="hero__actions">
       <a class="button button--primary" routerLink="/guest"
-        >Try as Guest <svg lucideArrowUpRight aria-hidden="true"></svg
+        >Try as Guest
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <use href="/icons.svg#arrow-up-right" /></svg
       ></a>
       <a
         class="button button--secondary"
@@ -48,9 +60,21 @@
       books you’ll always come back to.
     </p>
     <a class="shelves__link" routerLink="/guest"
-      >Take a look inside <svg lucideArrowUpRight aria-hidden="true"></svg
+      >Take a look inside
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <use href="/icons.svg#arrow-up-right" /></svg
     ></a>
-    <p class="example-label">A selection from the read-only preview</p>
+    <p class="example-label">A selection from the guest library</p>
   </div>
   <ul class="shelves__books">
     @for (book of showcaseBooks; track book.title) {
@@ -86,7 +110,9 @@
         The line you underlined. The ending you’re still thinking about. A place for ratings, notes
         and your own reflections, right beside the book.
       </p>
-      <p class="reading__aside">Notes and ratings are part of the reading experience to come.</p>
+      <p class="reading__aside">
+        Explore sample notes and ratings now. Add your own in a future update.
+      </p>
     </div>
   </div>
 </section>
@@ -108,15 +134,29 @@
 </section>
 
 <section class="closing o-container" aria-labelledby="closing-heading">
-  <h2 id="closing-heading">Make a little more<br /><em>room for reading.</em></h2>
+  <h2 id="closing-heading">
+    Make a little more <br class="heading-break" /><em>room for reading.</em>
+  </h2>
   <a class="button button--primary" routerLink="/guest"
-    >Find your next shelf <svg lucideArrowUpRight aria-hidden="true"></svg
+    >Find your next shelf
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <use href="/icons.svg#arrow-up-right" /></svg
   ></a>
   <div id="account-availability" class="closing__accounts o-stack" tabindex="-1">
-    <h3>Sign Up — coming later</h3>
+    <h3>Sign Up (coming later)</h3>
     <p>
-      Account creation isn’t available yet. You can explore six books in the guest preview now;
-      saving your own library will follow in a later phase.
+      Account creation isn’t available yet. Explore 45 books, organise your collections and keep
+      your changes for this visit.
     </p>
   </div>
 </section>

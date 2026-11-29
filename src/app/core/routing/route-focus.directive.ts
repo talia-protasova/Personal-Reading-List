@@ -7,6 +7,7 @@ import { filter } from 'rxjs';
 export class RouteFocusDirective {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
+  private previousPath: string | undefined;
 
   constructor() {
     inject(Router)
@@ -15,6 +16,10 @@ export class RouteFocusDirective {
         takeUntilDestroyed(),
       )
       .subscribe((event) => {
+        const path = event.urlAfterRedirects.split(/[?#]/)[0];
+        const queryOnly = this.previousPath === path;
+        this.previousPath = path;
+        if (queryOnly) return;
         if (event.urlAfterRedirects.includes('#')) return;
         const activeElement = this.element.nativeElement.ownerDocument.activeElement;
         afterNextRender(

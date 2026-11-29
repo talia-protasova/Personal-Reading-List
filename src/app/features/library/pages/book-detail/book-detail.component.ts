@@ -42,7 +42,11 @@ export class BookDetailComponent {
         label: 'Pages',
         value: item.book.pageCount ? String(item.book.pageCount) : 'Page count unavailable',
       },
-      { label: 'Published', value: item.book.publishedDate },
+      { label: 'First published', value: item.book.source?.firstPublishYear?.toString() ?? null },
+      {
+        label: item.book.source ? 'Edition published' : 'Published',
+        value: item.book.publishedDate,
+      },
       { label: 'Publisher', value: item.book.publisher },
       { label: 'ISBN-10', value: item.book.isbn10 },
       { label: 'ISBN-13', value: item.book.isbn13 },
@@ -51,7 +55,7 @@ export class BookDetailComponent {
   });
   constructor() {
     const title = inject(Title);
-    effect(() => title.setTitle(`${this.item()?.book.title ?? 'Book not found'} — Bookshelf`));
+    effect(() => title.setTitle(`${this.item()?.book.title ?? 'Book not found'}: Bookshelf`));
   }
   protected changeStatus(value: string): void {
     const item = this.item();

@@ -4,6 +4,16 @@
     <li>
       <a
         class="library-navigation__link"
+        [routerLink]="paths.search"
+        routerLinkActive="library-navigation__link--active"
+        ariaCurrentWhenActive="page"
+        (click)="navigate.emit()"
+        >Find books</a
+      >
+    </li>
+    <li>
+      <a
+        class="library-navigation__link"
         [routerLink]="paths.overview"
         routerLinkActive="library-navigation__link--active"
         [routerLinkActiveOptions]="{ exact: true }"

@@ -1,0 +1,134 @@
+// Shared with the pre-Angular fallback; emits CSS only when explicitly included.
+@mixin book-loader {
+  .book-loader {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--space-3);
+    min-block-size: 12rem;
+    padding: var(--space-6);
+    color: var(--book-loader-text, var(--color-text-secondary));
+  }
+
+  .book-loader--fullscreen {
+    min-block-size: 100dvh;
+  }
+
+  .book-loader--inline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  .book-loader__book {
+    display: block;
+    inline-size: var(--book-loader-size, 5rem);
+    max-inline-size: 100%;
+    block-size: auto;
+    flex-shrink: 0;
+  }
+
+  .book-loader--fullscreen .book-loader__book {
+    inline-size: var(--book-loader-size, 7rem);
+  }
+
+  .book-loader--inline .book-loader__book {
+    inline-size: var(--book-loader-size, 2rem);
+  }
+
+  .book-loader__cover {
+    fill: var(--book-loader-cover, var(--color-accent));
+  }
+
+  .book-loader__paper {
+    fill: var(--book-loader-paper, var(--color-surface));
+    stroke: var(--book-loader-edge, var(--color-text-tertiary));
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+
+  .book-loader__lines,
+  .book-loader__spine {
+    fill: none;
+    stroke: var(--book-loader-ink, var(--color-text-tertiary));
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+
+  .book-loader__page {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    opacity: 0;
+    animation: book-page-turn var(--book-loader-duration, 3.6s) var(--ease-standard) infinite;
+  }
+
+  // Local waits leave other content available: stop movement within five seconds.
+  // The static book and label continue to indicate the pending operation.
+  .book-loader--inline .book-loader__page {
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+  }
+
+  .book-loader__page--2 {
+    animation-delay: calc(var(--book-loader-duration, 3.6s) / -3);
+  }
+
+  .book-loader__page--3 {
+    animation-delay: calc(var(--book-loader-duration, 3.6s) * -2 / 3);
+  }
+
+  // A one-shot inline sequence needs forward staggering; negative delays would
+  // skip the visible part of sheets two and three before their first frame.
+  .book-loader--inline .book-loader__page--2 {
+    animation-delay: calc(var(--book-loader-duration, 3.6s) / 3);
+  }
+
+  .book-loader--inline .book-loader__page--3 {
+    animation-delay: calc(var(--book-loader-duration, 3.6s) * 2 / 3);
+  }
+
+  .book-loader__label {
+    font-size: var(--text-sm);
+    line-height: var(--leading-prose);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  @keyframes book-page-turn {
+    0% {
+      transform: scaleX(1) skewY(0deg);
+      opacity: 0;
+    }
+
+    3% {
+      opacity: 1;
+    }
+
+    16% {
+      transform: scaleX(0) skewY(-12deg);
+      opacity: 1;
+    }
+
+    30% {
+      transform: scaleX(-1) skewY(0deg);
+      opacity: 1;
+    }
+
+    33.333%,
+    100% {
+      transform: scaleX(-1) skewY(0deg);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book-loader__page {
+      display: none;
+      animation: none;
+    }
+  }
+}

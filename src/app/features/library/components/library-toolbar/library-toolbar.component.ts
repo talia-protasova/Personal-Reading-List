@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { LibraryFilters } from '../../utils/library-filtering';
 import { LibrarySort, SORT_OPTIONS, SortDirection } from '../../utils/library-sorting';
 @Component({
@@ -18,6 +18,10 @@ export class LibraryToolbarComponent {
   readonly sortChange = output<LibrarySort>();
   readonly directionChange = output<SortDirection>();
   readonly resetRequested = output<void>();
+  protected readonly activeFilterCount = computed(() => {
+    const { genre, author, rating } = this.filters();
+    return [genre, author, rating].filter(Boolean).length;
+  });
   protected readonly sorts = SORT_OPTIONS;
   protected changeFilter(key: keyof LibraryFilters, value: string): void {
     this.filtersChange.emit({ ...this.filters(), [key]: value });

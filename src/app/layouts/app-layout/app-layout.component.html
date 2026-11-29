@@ -16,9 +16,33 @@
       (click)="toggleNavigation()"
     >
       @if (navigationOpen()) {
-        <svg lucideX aria-hidden="true"></svg>
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <use href="/icons.svg#x" />
+        </svg>
       } @else {
-        <svg lucideMenu aria-hidden="true"></svg>
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <use href="/icons.svg#menu" />
+        </svg>
       }
     </button>
   </header>
@@ -32,7 +56,19 @@
       Changes stay in this browser tab’s guest session. No account is required.
     </p>
     <a class="app-layout__home" routerLink="/"
-      ><svg lucideArrowLeft aria-hidden="true"></svg>Back to Bookshelf</a
+      ><svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <use href="/icons.svg#arrow-left" /></svg
+      >Back to Bookshelf</a
     >
   </aside>
   <main #mainContent id="main-content" class="app-layout__main" tabindex="-1" appRouteFocus>

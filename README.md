@@ -2,9 +2,9 @@
 
 A personal reading tracker for discovering books, organising a personal library, tracking reading progress, and exploring reading habits over time.
 
-**Project status:** In development
+**Project status:** In development. Phase 4 completed.
 
-Implemented so far: the Angular and SCSS foundation, local variable fonts, persistent system/light/dark theme selection, an editorial landing page, and responsive public and application layouts. The guest library includes all 45 sample books, reading-status shelves, custom collections, book details, local search, sorting and filtering. Guests can change reading statuses, organise collection memberships and remove books. Changes are restored on refresh within the browser tab’s session. Account creation and external book search are not available yet.
+Implemented so far: the Angular and SCSS foundation, local variable fonts, persistent system/light/dark theme selection, an editorial landing page, and responsive public and application layouts. The guest library includes all 45 sample books, reading-status shelves, custom collections, book details, local search, sorting and filtering. Guests can change reading statuses, organise collection memberships and remove books. Changes are restored on refresh within the browser tab’s session. Find books searches the Open Library catalog separately from local library search. Account creation is not available yet.
 
 ## Guest library
 
@@ -17,6 +17,14 @@ The seed preserves the provided historical dates, ratings and notes. Progress fo
 Guest data uses versioned `sessionStorage`, not account persistence or cross-device storage. Malformed sessions recover to the sample library with an explanation. When storage is blocked or full, operations remain available in memory with a warning that changes may be lost on refresh.
 
 Local search matches titles, authors and notes. Genre, author and rating filters combine with AND logic. Sorting supports title, author, date added, date finished and rating in either direction; missing values stay last. Collection names are limited to 60 characters and must be unique, ignoring case and repeated whitespace.
+
+## Find books
+
+Open `/guest/search` to search Open Library by title, author or ISBN. Submit a query, browse the result list and load more results without losing earlier books. Submitted queries are reflected in the URL for direct links, refresh and Back/Forward navigation.
+
+Choose a reading status (Want to Read by default) and add a book inline. Confirmed duplicates link to the existing library entry; possible title/author matches require an explicit Add anyway decision. Adding directly to Read does not invent a completion date. Saved normalized metadata remains available after refresh within the guest session, including source links in book details.
+
+Work results may lack edition metadata. Only a selected ISBN result requires a matching-edition lookup before addition, with pending/error feedback for that book. Search results render independently of edition enrichment. Open Library latency and availability vary; no backend credentials are required.
 
 ## Running locally
 
@@ -111,6 +119,10 @@ This introduces a slightly more complex data model, additional membership contro
 
 It is a deliberate departure from the original specification, intended to better support real reading and library management workflows.
 
+### Shared loading feedback
+
+Real asynchronous waits use a shared inline-SVG BookLoader with CSS page turns, existing semantic theme tokens and a static reduced-motion presentation. Search, pagination and edition lookup retain feature-owned request state; lazy routes preserve mounted content while downloading. Synchronous guest-library operations receive no artificial waits. Local indicators stop moving after a short cycle while retaining their pending label, avoiding prolonged animation alongside usable content. A minimal pre-Angular fallback shares the illustration styles; this keeps startup feedback independent of Angular at the cost of maintaining a static copy of the SVG.
+
 ## Technology decisions
 
 ### Angular and TypeScript
@@ -119,11 +131,23 @@ Angular provides a structured foundation for an application with multiple featur
 
 TypeScript is used to maintain clear data contracts between application layers, external API responses, and database models.
 
+### Catalog work identity and edition metadata
+
+Bookshelf tracks a reader's journey rather than an edition inventory. Confirmed duplicate checks use work IDs, edition IDs or checksum-valid equivalent ISBNs. A matching title and author suggests a possible duplicate and requires an explicit decision; it does not silently merge entries. This avoids false certainty when the original sample books have no catalog IDs, at the cost of occasional reader confirmation.
+
+Open Library work results aggregate many editions. The integration keeps first publication separate and leaves exact pages, publisher and ISBN unknown unless they come from one verified edition. A selected ISBN result resolves its matching edition on demand, avoiding a detail request for every result and avoiding fictitious metadata assembled from unrelated editions. Saved normalized snapshots keep a library usable without another metadata request, while accepting that saved metadata does not automatically track catalog changes.
+
+### Catalog request lifecycle
+
+Catalog search uses explicit submission rather than input-driven requests. This lets readers finish short titles or ISBNs, keeps feedback predictable and reduces provider traffic, with the trade-off of requiring a submit action. Search, pagination, selected ISBN lookup and manual retry share at least one second between request starts, with at most two requests in flight. A slow lookup does not serialize every later request behind its response. A 50-entry cache expires after five minutes; obsolete requests are cancelled, and errors are not cached or automatically retried. This budget applies within one browser client, not across all tabs or devices. Edition requests cache validated metadata independent of any caller; each subscriber merges it with its own book snapshot after request sharing.
+
 ### Signals and RxJS
 
-Angular Signals are intended for reactive application and UI state, while RxJS will be used where asynchronous streams, request cancellation, and more complex event flows are appropriate.
+Angular Signals hold reactive application and view state. The catalog feature uses RxJS for request cancellation, shared requests, rate limiting and pagination coordination.
 
 ### SCSS and CSS architecture
+
+The four static Lucide drawings use a shared native SVG sprite. This preserves their appearance and inherited colors while avoiding the full icon catalog in development browser payloads. Attribution is retained in [the icon license](public/icons.LICENSE.txt).
 
 The styling system is built around SCSS, CSS custom properties, ITCSS principles, and BEM naming conventions.
 
@@ -137,11 +161,11 @@ This is also an opportunity to deepen my practical experience with SQL, database
 
 ### Open Library API
 
-Book metadata comes from an external service rather than a predefined catalogue.
+Guest mode starts with a curated sample catalogue. Find books retrieves additional metadata from Open Library.
 
 Working with real book data introduces practical engineering challenges, including inconsistent metadata, missing covers, multiple editions, different ISBN formats, duplicate records, and incomplete descriptions.
 
-The application will include a dedicated data normalisation layer to handle these inconsistencies before the data reaches the UI.
+A dedicated runtime-validation and normalization boundary handles these inconsistencies before the data reaches the UI. Only validated normalized responses enter the bounded cache; edition cache keys include the selected work so its relationship remains verified.
 
 ## Architecture
 

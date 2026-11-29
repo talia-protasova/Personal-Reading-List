@@ -11,7 +11,12 @@
     />
   </label>
   <details class="library-toolbar__options">
-    <summary>Filter and sort books</summary>
+    <summary>
+      Filter and sort
+      @if (activeFilterCount(); as count) {
+        · {{ count }} {{ count === 1 ? 'filter' : 'filters' }} active
+      }
+    </summary>
     <div class="library-toolbar__fields">
       <label class="field"
         >Genre<select

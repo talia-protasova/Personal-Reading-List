@@ -1,0 +1,66 @@
+@use 'styles/tools' as tools;
+
+.book-search {
+  display: grid;
+  gap: var(--space-6);
+  max-inline-size: var(--library-max-width);
+  margin-inline: auto;
+}
+
+.book-search__heading {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.book-search__heading h1 {
+  font-size: var(--text-3xl);
+}
+
+.book-search__heading p,
+.book-search__guidance {
+  color: var(--color-text-secondary);
+}
+
+.book-search__form {
+  display: grid;
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.book-search__validation {
+  color: var(--color-error);
+  grid-column: 1 / -1;
+}
+
+.book-search__feedback {
+  min-block-size: 1.6em;
+  color: var(--color-text-secondary);
+}
+
+.book-search__results {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.book-search__results:empty {
+  display: none;
+}
+
+.book-search__error,
+.book-search__pagination {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.book-search__pagination button[aria-disabled='true'] {
+  cursor: wait;
+}
+
+@include tools.from(md) {
+  .book-search__form {
+    grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr) auto;
+  }
+}
